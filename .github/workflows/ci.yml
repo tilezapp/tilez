@@ -2,9 +2,12 @@ name: CI
 
 # Every change: typecheck, tests, the builds of the app and of Tilez Hub, the hub in Chrome, and the
 # Android and iOS shells built. It needs no secrets, so it runs the same on a fork.
+#
+# What comes from the private repository is pushed to "next" first, and to "main" only once this has
+# passed there (CONTRIBUTING.md): those commits need no second run.
 on:
   push:
-    branches: [main]
+    branches: [next]
   pull_request:
   workflow_dispatch:
 

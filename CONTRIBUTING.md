@@ -14,7 +14,7 @@ This repository is a copy. The work happens in a private one, and an export brin
 
 1. You open the pull request here. It is reviewed here, like anywhere else.
 2. Once it is accepted, your change is applied in the private repository, **with you as its author**.
-3. The next export brings it here as a commit of its own, in your name, and closes your pull request. GitHub then shows it as "Closed" and not as "Merged": the commit is what counts.
+3. The next export brings it here as a commit of its own, in your name: first on the branch `next`, and once the tests and builds have passed there, on `main`. That closes your pull request. GitHub then shows it as "Closed" and not as "Merged": the commit is what counts.
 
 If something in your change has to be adapted on the way, the pull request says what.
 
