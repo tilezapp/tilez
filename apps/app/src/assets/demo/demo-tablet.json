@@ -1,0 +1,920 @@
+{
+  "schemaVersion": 4,
+  "connections": {
+    "demo": {
+      "driver": "demo",
+      "config": {}
+    }
+  },
+  "screens": [
+    {
+      "name": "Main",
+      "icon": "home",
+      "tiles": [
+        {
+          "type": "solar",
+          "id": "screen1-tile3",
+          "layout": {
+            "x": 1,
+            "y": 39,
+            "width": 24,
+            "height": 26
+          },
+          "options": {
+            "load": "load_power",
+            "pv": "pv_power",
+            "batteryCharge": "battery_chargerate",
+            "grid": "grid_power",
+            "gridVoltage": "grid_voltage",
+            "batterySoc": "battery_soc"
+          },
+          "dataSources": {
+            "pv_power": {
+              "connection": "demo",
+              "params": {
+                "device": "energy",
+                "value": "pv"
+              }
+            },
+            "grid_power": {
+              "connection": "demo",
+              "params": {
+                "device": "energy",
+                "value": "grid"
+              }
+            },
+            "battery_soc": {
+              "connection": "demo",
+              "params": {
+                "device": "energy",
+                "value": "batterySoc"
+              }
+            },
+            "battery_chargerate": {
+              "connection": "demo",
+              "params": {
+                "device": "energy",
+                "value": "batteryPower"
+              }
+            },
+            "load_power": {
+              "connection": "demo",
+              "params": {
+                "device": "energy",
+                "value": "house"
+              }
+            },
+            "grid_voltage": {
+              "connection": "demo",
+              "params": {
+                "device": "energy",
+                "value": "gridVoltage"
+              }
+            }
+          }
+        },
+        {
+          "type": "graph",
+          "id": "graph-2",
+          "options": {
+            "graph": {
+              "series": [
+                {
+                  "source": "primary",
+                  "color": "#ffff00",
+                  "fill": "fade"
+                }
+              ],
+              "valueAxis": false,
+              "timeAxis": false,
+              "grid": false,
+              "legend": false
+            }
+          },
+          "layout": {
+            "x": 18,
+            "y": 38,
+            "width": 7,
+            "height": 9
+          },
+          "dataSource": {
+            "connection": "demo",
+            "params": {
+              "device": "energy",
+              "value": "pv",
+              "history": "24h"
+            }
+          },
+          "style": {
+            "showBackground": false
+          }
+        },
+        {
+          "type": "value",
+          "id": "screen1-tile7",
+          "label": "OUTSIDE",
+          "layout": {
+            "x": 37,
+            "y": 19,
+            "width": 13,
+            "height": 11
+          },
+          "options": {
+            "numberFormat": "0.0",
+            "unit": "°C",
+            "sparkline": {
+              "fill": true
+            }
+          },
+          "titleIcon": "temperature-half",
+          "style": {
+            "background": "#1a2030",
+            "border": "none",
+            "radius": 14,
+            "padding": 12,
+            "titleUppercase": false,
+            "titleAlign": "left",
+            "valueAlign": "left",
+            "iconPosition": "top-right",
+            "iconSize": 48,
+            "iconBackground": "#1e3a5f",
+            "iconRadius": 24,
+            "iconColor": "#4fb3ff",
+            "captionColor": "#8fb4ff"
+          },
+          "dataSource": {
+            "connection": "demo",
+            "params": {
+              "device": "weather-station",
+              "value": "temperature",
+              "history": "24h"
+            }
+          }
+        },
+        {
+          "type": "value",
+          "id": "value-1",
+          "label": "WIND",
+          "layout": {
+            "x": 57,
+            "y": 19,
+            "width": 7,
+            "height": 11
+          },
+          "options": {
+            "numberFormat": "0.0",
+            "unit": "km/h",
+            "gauge": {
+              "max": 50,
+              "colors": "green-red",
+              "secondary": {
+                "source": "secondary",
+                "unit": " km/h"
+              },
+              "track": "#ff0000",
+              "look": {
+                "markSecond": true
+              }
+            },
+            "sparkline": {
+              "source": "series",
+              "lineWidth": 2,
+              "fill": true
+            }
+          },
+          "dataSources": {
+            "primary": {
+              "connection": "demo",
+              "params": {
+                "device": "weather-station",
+                "value": "wind"
+              }
+            },
+            "secondary": {
+              "connection": "demo",
+              "params": {
+                "device": "weather-station",
+                "value": "gust"
+              }
+            },
+            "series": {
+              "connection": "demo",
+              "params": {
+                "device": "weather-station",
+                "value": "wind",
+                "history": "24h"
+              }
+            }
+          },
+          "style": {
+            "gaugeStyle": "marker"
+          }
+        },
+        {
+          "type": "value",
+          "id": "value-2",
+          "label": "Rain today",
+          "layout": {
+            "x": 50,
+            "y": 19,
+            "width": 7,
+            "height": 11
+          },
+          "options": {
+            "numberFormat": "0.0",
+            "transform": "value/5",
+            "unit": "mm",
+            "gauge": {
+              "max": 20,
+              "coloring": "single",
+              "color": "#1e90ff",
+              "track": "#223333"
+            }
+          },
+          "style": {
+            "gaugeStyle": "tank"
+          },
+          "dataSource": {
+            "connection": "demo",
+            "params": {
+              "device": "weather-station",
+              "value": "rainToday"
+            }
+          }
+        },
+        {
+          "type": "value",
+          "id": "value-5",
+          "layout": {
+            "x": 50,
+            "y": 30,
+            "width": 7,
+            "height": 8
+          },
+          "options": {
+            "numberFormat": "0.0",
+            "unit": "mm/h",
+            "unitSize": 120,
+            "unitPosition": "below",
+            "sparkline": {
+              "color": "#1e90ff",
+              "lineWidth": 2,
+              "fill": true,
+              "height": 40
+            }
+          },
+          "dataSource": {
+            "connection": "demo",
+            "params": {
+              "device": "weather-station",
+              "value": "rainRate",
+              "history": "24h"
+            }
+          }
+        },
+        {
+          "type": "value",
+          "id": "value-3",
+          "label": "Min",
+          "layout": {
+            "x": 44,
+            "y": 30,
+            "width": 6,
+            "height": 8
+          },
+          "dataSource": {
+            "connection": "demo",
+            "params": {
+              "device": "weather-station",
+              "value": "lowestToday"
+            }
+          },
+          "options": {
+            "numberFormat": "0.0",
+            "color": "#1e90ff",
+            "unit": "°"
+          }
+        },
+        {
+          "type": "value",
+          "id": "value-4",
+          "label": "Max",
+          "layout": {
+            "x": 37,
+            "y": 30,
+            "width": 6,
+            "height": 8
+          },
+          "dataSource": {
+            "connection": "demo",
+            "params": {
+              "device": "weather-station",
+              "value": "highestToday"
+            }
+          },
+          "options": {
+            "numberFormat": "0.0",
+            "color": "#ff5555",
+            "unit": "°"
+          }
+        },
+        {
+          "type": "value",
+          "id": "value-7",
+          "layout": {
+            "x": 1,
+            "y": 39,
+            "width": 6,
+            "height": 10
+          },
+          "options": {
+            "numberFormat": "0.000",
+            "unit": "€",
+            "unitSize": 150,
+            "gauge": {
+              "max": 0.5,
+              "colors": "green-red"
+            },
+            "styleRules": [
+              {
+                "when": "value>0.33",
+                "style": {
+                  "background": "none",
+                  "text": "#ff5555"
+                }
+              },
+              {
+                "when": "value<0.27",
+                "style": {
+                  "text": "#00ff00"
+                }
+              }
+            ]
+          },
+          "tap": {
+            "kind": "screen",
+            "screen": "Prices"
+          },
+          "style": {
+            "showBackground": false,
+            "gaugeStyle": "marker"
+          },
+          "dataSource": {
+            "connection": "demo",
+            "params": {
+              "device": "energy-prices",
+              "value": "now"
+            }
+          }
+        },
+        {
+          "type": "forecast",
+          "id": "forecast-1",
+          "layout": {
+            "x": 36,
+            "y": 4,
+            "width": 29,
+            "height": 16
+          },
+          "dataSource": {
+            "connection": "demo",
+            "params": {
+              "device": "weather",
+              "value": "forecast"
+            }
+          },
+          "options": {
+            "slots": 5
+          },
+          "style": {
+            "showBackground": false
+          }
+        },
+        {
+          "type": "status",
+          "id": "status-1",
+          "label": "CAR CHARGER",
+          "layout": {
+            "x": 25,
+            "y": 55,
+            "width": 10,
+            "height": 10
+          },
+          "dataSource": {
+            "connection": "demo",
+            "params": {
+              "device": "ev-charger",
+              "value": "mode"
+            }
+          },
+          "options": {
+            "command": "mode",
+            "states": [
+              {
+                "value": "smart",
+                "text": "SMART",
+                "icon": "sun-bright"
+              },
+              {
+                "value": "pv",
+                "text": "SOLAR",
+                "icon": "solar-panel"
+              },
+              {
+                "value": "now",
+                "text": "ON",
+                "icon": "car-bolt"
+              },
+              {
+                "value": "off",
+                "text": "OFF",
+                "icon": "bolt-slash"
+              }
+            ]
+          }
+        },
+        {
+          "type": "value",
+          "id": "value-10",
+          "label": "HIGHEST GUST",
+          "layout": {
+            "x": 57,
+            "y": 30,
+            "width": 7,
+            "height": 8
+          },
+          "dataSource": {
+            "connection": "demo",
+            "params": {
+              "device": "weather-station",
+              "value": "highestGustToday"
+            }
+          },
+          "options": {
+            "numberFormat": "0.0",
+            "unit": "km/h"
+          }
+        },
+        {
+          "type": "group",
+          "id": "group-3",
+          "label": "WEATHER",
+          "style": {
+            "background": "#101828",
+            "borderWidth": 1,
+            "shadow": false,
+            "title": "#00ffff"
+          },
+          "layout": {
+            "x": 36,
+            "y": 1,
+            "width": 29,
+            "height": 38
+          }
+        },
+        {
+          "type": "thermostat",
+          "id": "thermostat-3",
+          "label": "Thermostat",
+          "layout": {
+            "x": 49,
+            "y": 39,
+            "width": 16,
+            "height": 26
+          },
+          "dataSource": {
+            "connection": "demo",
+            "params": {
+              "device": "thermostat"
+            }
+          },
+          "style": {
+            "gaugeStyle": "glow"
+          }
+        },
+        {
+          "type": "image",
+          "id": "image-1",
+          "label": "HOUSE FRONT",
+          "layout": {
+            "x": 1,
+            "y": 1,
+            "width": 35,
+            "height": 38
+          },
+          "dataSource": {
+            "connection": "demo",
+            "params": {
+              "device": "garden-camera",
+              "value": "snapshot"
+            }
+          }
+        },
+        {
+          "type": "light",
+          "id": "light-6",
+          "label": "Desk Lamp",
+          "layout": {
+            "x": 35,
+            "y": 39,
+            "width": 7,
+            "height": 13
+          },
+          "dataSource": {
+            "connection": "demo",
+            "params": {
+              "device": "desk-lamp"
+            }
+          }
+        },
+        {
+          "type": "light",
+          "id": "light-5",
+          "label": "Bedroom",
+          "layout": {
+            "x": 42,
+            "y": 52,
+            "width": 7,
+            "height": 13
+          },
+          "dataSource": {
+            "connection": "demo",
+            "params": {
+              "device": "bedroom-light"
+            }
+          }
+        },
+        {
+          "type": "light",
+          "id": "light-3",
+          "label": "Floor Lamp",
+          "layout": {
+            "x": 35,
+            "y": 52,
+            "width": 7,
+            "height": 13
+          },
+          "dataSource": {
+            "connection": "demo",
+            "params": {
+              "device": "living-lamp"
+            }
+          }
+        },
+        {
+          "type": "light",
+          "id": "light-2",
+          "label": "Ceiling light",
+          "layout": {
+            "x": 42,
+            "y": 39,
+            "width": 7,
+            "height": 13
+          },
+          "dataSource": {
+            "connection": "demo",
+            "params": {
+              "device": "living-ceiling"
+            }
+          }
+        },
+        {
+          "type": "light",
+          "id": "light-8",
+          "label": "Garage",
+          "layout": {
+            "x": 25,
+            "y": 39,
+            "width": 5,
+            "height": 8
+          },
+          "dataSource": {
+            "connection": "demo",
+            "params": {
+              "device": "garage-light"
+            }
+          }
+        },
+        {
+          "type": "light",
+          "id": "light-7",
+          "label": "Garden",
+          "layout": {
+            "x": 30,
+            "y": 39,
+            "width": 5,
+            "height": 8
+          },
+          "dataSource": {
+            "connection": "demo",
+            "params": {
+              "device": "garden-path"
+            }
+          }
+        },
+        {
+          "type": "light",
+          "id": "light-4",
+          "label": "Kitchen",
+          "layout": {
+            "x": 30,
+            "y": 47,
+            "width": 5,
+            "height": 8
+          },
+          "dataSource": {
+            "connection": "demo",
+            "params": {
+              "device": "kitchen-light"
+            }
+          }
+        },
+        {
+          "type": "light",
+          "id": "screen1-tile2",
+          "label": "BATH",
+          "layout": {
+            "x": 25,
+            "y": 47,
+            "width": 5,
+            "height": 8
+          },
+          "dataSource": {
+            "connection": "demo",
+            "params": {
+              "device": "bathroom-light"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Prices",
+      "icon": "bolt",
+      "tiles": [
+        {
+          "type": "graph",
+          "id": "graph-3",
+          "label": "ELECTRICITY PRICES",
+          "options": {
+            "graph": {
+              "type": "bar",
+              "series": [
+                {
+                  "source": "primary",
+                  "thresholds": [
+                    {
+                      "from": 0.5,
+                      "color": "#ff0000"
+                    },
+                    {
+                      "from": 0.25,
+                      "color": "#4fb3ff"
+                    },
+                    {
+                      "from": 0,
+                      "color": "#00ff00"
+                    },
+                    {
+                      "from": 0.35,
+                      "color": "#ff8c00"
+                    }
+                  ]
+                }
+              ],
+              "numberFormat": "0.000"
+            }
+          },
+          "layout": {
+            "x": 1,
+            "y": 2,
+            "width": 64,
+            "height": 59
+          },
+          "dataSource": {
+            "connection": "demo",
+            "params": {
+              "device": "energy-prices",
+              "value": "toCome"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Solar",
+      "icon": "solar_panel",
+      "tiles": [
+        {
+          "type": "graph",
+          "id": "screen2-tile1",
+          "label": "SOLAR YIELD vs YESTERDAY",
+          "layout": {
+            "x": 1,
+            "y": 1,
+            "width": 64,
+            "height": 32
+          },
+          "options": {
+            "graph": {
+              "lineWidth": 2,
+              "series": [
+                {
+                  "source": "yesterday",
+                  "color": "#777777",
+                  "label": "YESTERDAY"
+                },
+                {
+                  "source": "today",
+                  "color": "#00ff00",
+                  "label": "TODAY"
+                }
+              ],
+              "unit": "kWh"
+            }
+          },
+          "dataSources": {
+            "today": {
+              "connection": "demo",
+              "params": {
+                "device": "energy",
+                "value": "pvToday",
+                "history": "today"
+              }
+            },
+            "yesterday": {
+              "connection": "demo",
+              "params": {
+                "device": "energy",
+                "value": "pvToday",
+                "history": "yesterday"
+              }
+            }
+          }
+        },
+        {
+          "type": "graph",
+          "id": "screen2-tile2",
+          "label": "SOLAR POWER vs YESTERDAY",
+          "layout": {
+            "x": 1,
+            "y": 32,
+            "width": 64,
+            "height": 33
+          },
+          "dataSources": {
+            "today": {
+              "connection": "demo",
+              "params": {
+                "device": "energy",
+                "value": "pv",
+                "history": "today"
+              }
+            },
+            "yesterday": {
+              "connection": "demo",
+              "params": {
+                "device": "energy",
+                "value": "pv",
+                "history": "yesterday"
+              }
+            }
+          },
+          "options": {
+            "graph": {
+              "lineWidth": 2,
+              "series": [
+                {
+                  "source": "yesterday",
+                  "color": "#777777",
+                  "label": "YESTERDAY"
+                },
+                {
+                  "source": "today",
+                  "color": "#00ff00",
+                  "label": "TODAY"
+                }
+              ],
+              "unit": "W",
+              "numberFormat": "#,##0.#"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Weather",
+      "icon": "cloud-sun",
+      "tiles": [
+        {
+          "type": "forecast",
+          "id": "forecast-2",
+          "label": "NEXT 3 DAYS",
+          "layout": {
+            "x": 1,
+            "y": 24,
+            "width": 64,
+            "height": 21
+          },
+          "dataSource": {
+            "connection": "demo",
+            "params": {
+              "device": "weather",
+              "value": "forecast"
+            }
+          },
+          "options": {
+            "slots": 6
+          }
+        },
+        {
+          "type": "forecast",
+          "id": "forecast-3",
+          "label": "LONG TERM FORECAST",
+          "layout": {
+            "x": 1,
+            "y": 45,
+            "width": 64,
+            "height": 20
+          },
+          "dataSource": {
+            "connection": "demo",
+            "params": {
+              "device": "weather",
+              "value": "forecast"
+            }
+          },
+          "options": {
+            "horizon": "long",
+            "slots": 7
+          }
+        },
+        {
+          "type": "forecast",
+          "id": "forecast-4",
+          "label": "NEXT HOURS",
+          "layout": {
+            "x": 1,
+            "y": 1,
+            "width": 64,
+            "height": 23
+          },
+          "dataSource": {
+            "connection": "demo",
+            "params": {
+              "device": "weather",
+              "value": "forecast"
+            }
+          },
+          "options": {
+            "horizon": "short",
+            "slots": 8,
+            "rainColors": [
+              {
+                "above": 10,
+                "color": "#ff8c00"
+              },
+              {
+                "above": 20,
+                "color": "#ff0000"
+              }
+            ],
+            "windColors": [
+              {
+                "above": 20,
+                "color": "#ff7070"
+              },
+              {
+                "above": 15,
+                "color": "#ff8c00"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "tileStyles": [
+    {
+      "style": {
+        "background": "#1a2131",
+        "radius": 10,
+        "border": "#2f3744",
+        "borderWidth": 1,
+        "shadow": true,
+        "shadowX": 1,
+        "shadowY": 1,
+        "shadowBlur": 2,
+        "padding": 10,
+        "shadowColor": "#80000000"
+      }
+    }
+  ],
+  "grid": {
+    "columns": 64,
+    "rows": 64,
+    "margin": 6,
+    "spacing": 12
+  },
+  "background": "#09131d"
+}

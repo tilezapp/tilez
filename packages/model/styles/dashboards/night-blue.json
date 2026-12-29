@@ -1,0 +1,26 @@
+{
+    "name": "Night blue",
+    "order": 20,
+    "description": "Raised blue-gray tiles with a thin border on a deep blue: the demo's look.",
+    "background": "#09131d",
+    "grid": {
+        "margin": 6,
+        "spacing": 10
+    },
+    "tileStyles": [
+        {
+            "style": {
+                "background": "#1a2131",
+                "radius": 10,
+                "border": "#2f3744",
+                "borderWidth": 1,
+                "padding": 10,
+                "shadow": true,
+                "shadowX": 1,
+                "shadowY": 1,
+                "shadowBlur": 2,
+                "shadowColor": "#80000000"
+            }
+        }
+    ]
+}

@@ -1,0 +1,20 @@
+{
+  "name": "@tilez/electron",
+  "version": "0.0.0",
+  "private": true,
+  "main": "dist/main.js",
+  "scripts": {
+    "build": "tsc -p tsconfig.json && rolldown -c rolldown.config.mjs",
+    "start": "pnpm run build && node scripts/launch.mjs",
+    "dev": "pnpm run build && node scripts/launch.mjs --dev"
+  },
+  "dependencies": {
+    "@tilez/bridge-node": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "electron": "44.7.0",
+    "electron-builder": "26.18.0",
+    "rolldown": "1.2.13"
+  }
+}

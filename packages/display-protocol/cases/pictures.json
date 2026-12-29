@@ -1,0 +1,45 @@
+[
+  {
+    "name": "a QOI tile at 12,546",
+    "frame": "01030c002202fb00a200000007000000716f6966",
+    "ok": true,
+    "picture": {
+      "format": "qoi",
+      "x": 12,
+      "y": 546,
+      "width": 251,
+      "height": 162,
+      "id": 7,
+      "bytes": "716f6966"
+    }
+  },
+  {
+    "name": "a JPEG of the whole screen, a large id",
+    "frame": "010400000000d002d0020000ffffffffffd8ffd9",
+    "ok": true,
+    "picture": {
+      "format": "jpeg",
+      "x": 0,
+      "y": 0,
+      "width": 720,
+      "height": 720,
+      "id": 4294967295,
+      "bytes": "ffd8ffd9"
+    }
+  },
+  {
+    "name": "only a header: no picture",
+    "frame": "01030000000001000100000001000000",
+    "ok": false
+  },
+  {
+    "name": "another kind (2, the measurement's backlight)",
+    "frame": "02035000000001000100000001000000ff",
+    "ok": false
+  },
+  {
+    "name": "an unknown format (2, PNG)",
+    "frame": "01020000000001000100000001000000ff",
+    "ok": false
+  }
+]

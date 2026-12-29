@@ -1,0 +1,17 @@
+{
+    "name": "Dial",
+    "order": 140,
+    "types": [
+        "value"
+    ],
+    "shape": "square",
+    "style": {
+        "gaugeStyle": "ticks"
+    },
+    "options": {
+        "gauge": {
+            "colors": "red-green"
+        },
+        "sparkline": null
+    }
+}

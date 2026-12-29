@@ -1,0 +1,20 @@
+{
+  "name": "@tilez/driver-host",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./worker": "./src/worker/worker_runtime.ts"
+  },
+  "dependencies": {
+    "@tilez/bridge": "workspace:*",
+    "@tilez/driver-sdk": "workspace:*",
+    "@tilez/runtime": "workspace:*",
+    "@tilez/util": "workspace:*"
+  },
+  "devDependencies": {
+    "@tilez/bridge-node": "workspace:*",
+    "@types/node": "^24.0.0"
+  }
+}

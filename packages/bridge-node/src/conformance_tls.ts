@@ -1,0 +1,55 @@
+// The certificates of the conformance suite's HTTPS peer, made like a Hue bridge's (hue-driver HU-9):
+// its own authority, and a device certificate that names the device in its CN only, with no subject
+// alternative name, valid for 30 years. For tests only: the keys are public, and nothing trusts
+// these authorities but a request that names them. Made with openssl on 2026-11-03 (P-256).
+
+/** The name in the device certificate's CN. */
+export const DEVICE_NAME = 'casa-conformance-device';
+
+/** The authority that signed the device certificate. */
+export const DEVICE_CA = `-----BEGIN CERTIFICATE-----
+MIIBwTCCAWegAwIBAgIUL/VCiFF8fy9nt+RJ8URPCkX3FZwwCgYIKoZIzj0EAwIw
+LTEZMBcGA1UECgwQQ2FzYSBjb25mb3JtYW5jZTEQMA4GA1UEAwwHY2Etcm9vdDAg
+Fw0yNjExMDMxMDQ1MDhaGA8yMDU2MTAyNjEwNDUwOFowLTEZMBcGA1UECgwQQ2Fz
+YSBjb25mb3JtYW5jZTEQMA4GA1UEAwwHY2Etcm9vdDBZMBMGByqGSM49AgEGCCqG
+SM49AwEHA0IABFDNwJH+suhS3N3peNNSAs7q54NTfIf0dJUKT7jH5m8RzMl5xMXl
+5QNDpITFgUTj782ZeKnmQu8IoF61onJ3xSOjYzBhMB0GA1UdDgQWBBRsInvR0xdQ
+jDo2bKCo4XB4UObNOjAfBgNVHSMEGDAWgBRsInvR0xdQjDo2bKCo4XB4UObNOjAP
+BgNVHRMBAf8EBTADAQH/MA4GA1UdDwEB/wQEAwIBBjAKBggqhkjOPQQDAgNIADBF
+AiABUSfGR+lYZfbPoTjLSn4qqxtw7e3wkq3h1FVjqRECwwIhAIh4RKtTBPsnROEq
+ApYzYQeh0cltaJDx0h3RSUq5Busi
+-----END CERTIFICATE-----`;
+
+/** An authority that signed nothing the peer shows. */
+export const OTHER_CA = `-----BEGIN CERTIFICATE-----
+MIIBxzCCAW2gAwIBAgIUQFBGBKSRknYvMRy7dW7DQruwj/0wCgYIKoZIzj0EAwIw
+MDEZMBcGA1UECgwQQ2FzYSBjb25mb3JtYW5jZTETMBEGA1UEAwwKb3RoZXItcm9v
+dDAgFw0yNjExMDMxMDQ1MDhaGA8yMDU2MTAyNjEwNDUwOFowMDEZMBcGA1UECgwQ
+Q2FzYSBjb25mb3JtYW5jZTETMBEGA1UEAwwKb3RoZXItcm9vdDBZMBMGByqGSM49
+AgEGCCqGSM49AwEHA0IABHluwaBAoW3njxoEqQwW5d6X33DZzs+F2KaHBqdFBj08
+jQXAZ0ndF3YBE1ggP/Z+Ty9TeBQ7lT/+Qm8/zq+No9ajYzBhMB0GA1UdDgQWBBQV
+IQihrnpsmlcwQ88kCV5yaTDdajAfBgNVHSMEGDAWgBQVIQihrnpsmlcwQ88kCV5y
+aTDdajAPBgNVHRMBAf8EBTADAQH/MA4GA1UdDwEB/wQEAwIBBjAKBggqhkjOPQQD
+AgNIADBFAiEAtuwKUo/CuOEF3vXTNp5e99GjBA7uosho56w/OlTrHVYCIBay8QXk
+ISTOym8X8bMNkIfIoqDFrjW49ByUrtNrXKav
+-----END CERTIFICATE-----`;
+
+export const DEVICE_CERT = `-----BEGIN CERTIFICATE-----
+MIIB4zCCAYmgAwIBAgIUFAmNi1yT8rFevtXoIxmK7AKXl18wCgYIKoZIzj0EAwIw
+LTEZMBcGA1UECgwQQ2FzYSBjb25mb3JtYW5jZTEQMA4GA1UEAwwHY2Etcm9vdDAg
+Fw0yNjExMDMxMDQ1MDlaGA8yMDU2MTAyNjEwNDUwOVowPTEZMBcGA1UECgwQQ2Fz
+YSBjb25mb3JtYW5jZTEgMB4GA1UEAwwXY2FzYS1jb25mb3JtYW5jZS1kZXZpY2Uw
+WTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAAQp/1dEvwbz7gKuRw9zWuMxlAbQBRng
+aoyHPTtzZwfbPCqDFnsM69VGi+xYK6BgeQ+ZzA8oHd9vWF5UATJrC5eao3UwczAM
+BgNVHRMBAf8EAjAAMA4GA1UdDwEB/wQEAwIHgDATBgNVHSUEDDAKBggrBgEFBQcD
+ATAdBgNVHQ4EFgQUwqxQl8HEvrDBQXyX5JDljaanAxowHwYDVR0jBBgwFoAUbCJ7
+0dMXUIw6NmygqOFweFDmzTowCgYIKoZIzj0EAwIDSAAwRQIhAJ9SiDTgXEkrEtMq
+fgbIwFssml3WNlooFqOLaIkMOUAHAiAwJhWn5jA7Ma9u/fif7CBCF1nBhUxIQYwT
+sA0WtyLluw==
+-----END CERTIFICATE-----`;
+
+export const DEVICE_KEY = `-----BEGIN EC PRIVATE KEY-----
+MHcCAQEEIC+xvXn3MN1m6VJo548epIGQH3K3h2wPuiD3hohdXvtIoAoGCCqGSM49
+AwEHoUQDQgAEKf9XRL8G8+4CrkcPc1rjMZQG0AUZ4GqMhz07c2cH2zwqgxZ7DOvV
+RovsWCugYHkPmcwPKB3fb1heVAEyawuXmg==
+-----END EC PRIVATE KEY-----`;

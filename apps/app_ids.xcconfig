@@ -1,0 +1,15 @@
+// The IDs an app built from this code has on a device, and its maker: change them before you publish your own version.
+// Read by Android's build (apps/android/app/build.gradle.kts), the desktop installer and the scripts
+// (scripts/app_ids.mjs), and Xcode (apps/ios/project.yml), whose format this is: a name, "=", a value.
+
+// The app on Android, iPhone and iPad. Google Play refuses IDs that begin with com.example.
+CASA_APP_ID = com.example.tilez
+// The app on Windows and the Mac.
+CASA_DESKTOP_APP_ID = com.example.tilez.desktop
+// The Apple developer team that signs the iPhone and iPad app: its number, or empty to choose it in Xcode.
+CASA_APPLE_TEAM =
+// Who made the app, as Windows shows it: your name or your company's, or empty for none.
+CASA_MAKER =
+
+// The official builds' own, in the private repository only.
+#include? "../private/app_ids.xcconfig"

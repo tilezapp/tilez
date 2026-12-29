@@ -1,0 +1,107 @@
+# XcodeGen spec. The .xcodeproj is generated, never committed:
+#   brew install xcodegen && cd apps/ios && xcodegen generate
+name: Casa
+options:
+  bundleIdPrefix: app.casa
+  deploymentTarget:
+    iOS: "17.0"
+  createIntermediateGroups: true
+# The app's ID and the team that signs it: this code's, or the official ones (the private repository's file).
+configFiles:
+  Debug: ../app_ids.xcconfig
+  Release: ../app_ids.xcconfig
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    CODE_SIGN_STYLE: Automatic
+    DEVELOPMENT_TEAM: $(CASA_APPLE_TEAM)
+targets:
+  Casa:
+    type: application
+    platform: iOS
+    sources:
+      - path: Casa
+        excludes:
+          - www
+      # Folder reference, so the bundle keeps its directory structure.
+      # Populated by `node scripts/sync-web.mjs ios`; gitignored.
+      - path: Casa/www
+        type: folder
+        optional: true
+    settings:
+      base:
+        # Apple grants the multicast networking entitlement (below) for an ID: ask for it for yours.
+        PRODUCT_BUNDLE_IDENTIFIER: $(CASA_APP_ID)
+        TARGETED_DEVICE_FAMILY: "1,2"
+        CURRENT_PROJECT_VERSION: "1"
+        # Casa/Assets.xcassets, written by scripts/make-app-icons.mjs.
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        # The version (CFBundleShortVersionString) and the build number (CFBundleVersion) are
+        # CASA_APP_VERSION and CASA_APP_BUILD in Info.plist, replaced while Xcode processes it, from the
+        # header the script below writes; so before signing.
+        INFOPLIST_PREPROCESS: YES
+        INFOPLIST_PREFIX_HEADER: $(DERIVED_FILE_DIR)/app_version.h
+    # One version for every shell: "version" in apps/app/package.json, read on every build (Xcode,
+    # xcodebuild, CI alike). plutil reads JSON, so no Node is needed.
+    preBuildScripts:
+      - name: App version from apps/app/package.json
+        inputFiles:
+          - $(SRCROOT)/../app/package.json
+        outputFiles:
+          - $(DERIVED_FILE_DIR)/app_version.h
+        # The app's version has four numbers since 2026-11-06 (x.x.x.MDDN, CLAUDE.md), and Apple takes at
+        # most three in each: the version is the first three (1.0.0), the build number the year of the
+        # build and the last (26.11061), which grows with each upload as Apple wants, also from December
+        # to March (11061 to 3051). A version of three numbers stays as it is, with build number 1.
+        script: |
+          set -euo pipefail
+          full=$(/usr/bin/plutil -extract version raw -o - "${SRCROOT}/../app/package.json")
+          version=$(echo "${full}" | cut -d. -f1-3)
+          last=$(echo "${full}" | cut -d. -f4 -s)
+          build=1
+          if [ -n "${last}" ]; then build="$(date +%y).${last}"; fi
+          mkdir -p "${DERIVED_FILE_DIR}"
+          printf '#define CASA_APP_VERSION %s\n#define CASA_APP_BUILD %s\n#define CASA_APP_FULL_VERSION %s\n' "${version}" "${build}" "${full}" > "${DERIVED_FILE_DIR}/app_version.h"
+    # Multicast networking: `net.browse` asks the mDNS group itself (MdnsQuery.swift).
+    entitlements:
+      path: Casa/Casa.entitlements
+      properties:
+        com.apple.developer.networking.multicast: true
+    info:
+      path: Casa/Info.plist
+      properties:
+        CFBundleDisplayName: Tilez
+        CFBundleShortVersionString: CASA_APP_VERSION
+        CFBundleVersion: CASA_APP_BUILD
+        # The whole version, as the other shells say it, for the page (WebContainerView.swift).
+        CasaAppVersion: CASA_APP_FULL_VERSION
+        # Only the encryption iOS provides (HTTPS, TLS to devices), which is exempt: App Store Connect
+        # then does not ask about export compliance at each upload (ios-store-release IS-5).
+        ITSAppUsesNonExemptEncryption: false
+        # The tiles and "Tilez" on black, as the page's own splash shows them until the dashboard is there.
+        UILaunchScreen:
+          UIImageName: Splash
+          UIColorName: LaunchBackground
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        NSLocalNetworkUsageDescription: Tilez connects to devices on your local network to show their status and control them, and looks for them there.
+        # The service types `net.browse` may look for (iOS refuses others): the Tilez Hub, and those
+        # the built-in drivers declare (`discovery` in their manifests). Installed drivers are not on iOS.
+        NSBonjourServices:
+          - _casa._tcp
+          - _hwenergy._tcp
+          - _plugwise._tcp
+          - _hubitat._tcp
+          - _hue._tcp
+          - _homey._tcp
+          - _home-assistant._tcp
+          - _esphomelib._tcp
+        # LAN devices are plain HTTP at user-typed addresses, and so may be a dashboard URL: cleartext
+        # everywhere, as on Android. NSAllowsLocalNetworking would make iOS ignore this key.
+        NSAppTransportSecurity:
+          NSAllowsArbitraryLoads: true

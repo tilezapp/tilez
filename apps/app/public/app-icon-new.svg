@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg width="100%" height="100%" viewBox="0 0 120 120" version="1.1" xmlns="http://www.w3.org/2000/svg" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2;">
+    <path d="M0,0L58,0L58,35L35,58L0,58Z" style="fill:rgb(51,156,11);"/>
+    <path d="M62,0L120,0L120,58L85,58L79,52L79,36L71,36L71,44L62,35Z" style="fill:rgb(19,69,0);"/>
+    <path d="M0,62L35,62L35,87L58,87L58,120L0,120Z" style="fill:rgb(19,69,0);"/>
+    <path d="M62,62L120,62L120,120L62,120L62,87L85,87L85,62Z" style="fill:rgb(51,156,11);"/>
+</svg>

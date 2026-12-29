@@ -1,0 +1,443 @@
+{
+  "errors": [],
+  "data": [
+    {
+      "id": "3bab0eee-5df2-44ba-a079-7f4bab1ce45e",
+      "owner": {
+        "rid": "78fc4c48-eed0-4bb1-a849-d95bcedbf134",
+        "rtype": "device"
+      },
+      "bridge_id": "001788fffe4a2c10",
+      "time_zone": {
+        "time_zone": "Europe/Brussels"
+      },
+      "type": "bridge"
+    },
+    {
+      "id": "78fc4c48-eed0-4bb1-a849-d95bcedbf134",
+      "product_data": {
+        "model_id": "BSB002",
+        "manufacturer_name": "Signify Netherlands B.V.",
+        "product_name": "Hue Bridge",
+        "product_archetype": "bridge_v2",
+        "certified": true,
+        "software_version": "6.3.1978545030"
+      },
+      "metadata": {
+        "name": "Hue Bridge",
+        "archetype": "bridge_v2"
+      },
+      "identify": {},
+      "services": [
+        {
+          "rid": "3bab0eee-5df2-44ba-a079-7f4bab1ce45e",
+          "rtype": "bridge"
+        },
+        {
+          "rid": "c48d11ce-3db9-4259-aa21-3938f892e64a",
+          "rtype": "zigbee_connectivity"
+        },
+        {
+          "rid": "8e86d59a-58c3-4236-a4fe-42d480cde9c7",
+          "rtype": "entertainment"
+        },
+        {
+          "rid": "d41604b9-e597-4418-a859-b2e1d4e49cc3",
+          "rtype": "zigbee_device_discovery"
+        }
+      ],
+      "type": "device"
+    },
+    {
+      "id": "21125a74-5c71-4043-a2e2-2b2f39ec01c1",
+      "id_v1": "/lights/1",
+      "product_data": {
+        "model_id": "LCA016",
+        "manufacturer_name": "Signify Netherlands B.V.",
+        "product_name": "Hue Essential lamp",
+        "product_archetype": "classic_bulb",
+        "certified": true,
+        "software_version": "1.164.2",
+        "hardware_platform_type": "100b-129"
+      },
+      "metadata": {
+        "name": "Shade Living",
+        "archetype": "classic_bulb"
+      },
+      "identify": {},
+      "services": [
+        {
+          "rid": "ab948640-2d8f-48de-a0b4-25d7a6fb6cba",
+          "rtype": "zigbee_connectivity"
+        },
+        {
+          "rid": "24b6afd8-3bfb-4f20-a783-924bf836d6f4",
+          "rtype": "light"
+        },
+        {
+          "rid": "47b60e59-c718-4d5b-a5a2-d78326b6b85c",
+          "rtype": "entertainment"
+        },
+        {
+          "rid": "d18095a2-ba40-4873-a4b8-562079e7f07a",
+          "rtype": "motion_area_candidate"
+        },
+        {
+          "rid": "c58d05a5-5f44-48a4-a94f-0256ee9ff6d7",
+          "rtype": "device_software_update"
+        }
+      ],
+      "type": "device"
+    },
+    {
+      "id": "c874bbb9-58e6-4d5c-ae7a-01ddf83c4c33",
+      "id_v1": "/groups/0",
+      "owner": {
+        "rid": "6db1b66c-3cc7-4fac-a762-a1673ca2b2b7",
+        "rtype": "bridge_home"
+      },
+      "on": {
+        "on": false
+      },
+      "dimming": {
+        "brightness": 0
+      },
+      "dimming_delta": {},
+      "color_temperature": {},
+      "color_temperature_delta": {},
+      "color": {},
+      "alert": {
+        "action_values": [
+          "breathe"
+        ]
+      },
+      "signaling": {
+        "signal_values": [
+          "alternating",
+          "no_signal",
+          "on_off",
+          "on_off_color"
+        ]
+      },
+      "dynamics": {},
+      "type": "grouped_light"
+    },
+    {
+      "id": "aea789cf-8e3f-45fa-acea-b51419a4b2a0",
+      "id_v1": "/groups/81",
+      "owner": {
+        "rid": "58cc6375-e24c-4537-a2d2-52f51f647391",
+        "rtype": "room"
+      },
+      "on": {
+        "on": false
+      },
+      "dimming": {
+        "brightness": 0
+      },
+      "dimming_delta": {},
+      "color_temperature": {},
+      "color_temperature_delta": {},
+      "color": {},
+      "alert": {
+        "action_values": [
+          "breathe"
+        ]
+      },
+      "signaling": {
+        "signal_values": [
+          "alternating",
+          "no_signal",
+          "on_off",
+          "on_off_color"
+        ]
+      },
+      "dynamics": {},
+      "type": "grouped_light"
+    },
+    {
+      "id": "24b6afd8-3bfb-4f20-a783-924bf836d6f4",
+      "id_v1": "/lights/1",
+      "owner": {
+        "rid": "21125a74-5c71-4043-a2e2-2b2f39ec01c1",
+        "rtype": "device"
+      },
+      "metadata": {
+        "name": "Shade Living",
+        "archetype": "classic_bulb",
+        "function": "mixed"
+      },
+      "product_data": {
+        "function": "mixed"
+      },
+      "identify": {},
+      "service_id": 0,
+      "on": {
+        "on": false
+      },
+      "dimming": {
+        "brightness": 100,
+        "min_dim_level": 2
+      },
+      "dimming_delta": {},
+      "color_temperature": {
+        "mirek": 280,
+        "mirek_valid": true,
+        "mirek_schema": {
+          "mirek_minimum": 153,
+          "mirek_maximum": 447
+        }
+      },
+      "color_temperature_delta": {},
+      "color": {
+        "xy": {
+          "x": 0.4019,
+          "y": 0.3903
+        },
+        "gamut": {
+          "red": {
+            "x": 0.6915,
+            "y": 0.3083
+          },
+          "green": {
+            "x": 0.17,
+            "y": 0.7
+          },
+          "blue": {
+            "x": 0.1532,
+            "y": 0.0475
+          }
+        },
+        "gamut_type": "C"
+      },
+      "dynamics": {
+        "status": "none",
+        "status_values": [
+          "none",
+          "dynamic_palette"
+        ],
+        "speed": 0,
+        "speed_valid": false
+      },
+      "alert": {
+        "action_values": [
+          "breathe"
+        ]
+      },
+      "signaling": {
+        "signal_values": [
+          "no_signal",
+          "on_off",
+          "on_off_color",
+          "alternating"
+        ]
+      },
+      "mode": "normal",
+      "effects": {
+        "status_values": [
+          "no_effect",
+          "candle",
+          "fire",
+          "prism",
+          "sparkle",
+          "opal",
+          "glisten",
+          "underwater",
+          "cosmos",
+          "sunbeam",
+          "enchant"
+        ],
+        "status": "no_effect",
+        "effect_values": [
+          "no_effect",
+          "candle",
+          "fire",
+          "prism",
+          "sparkle",
+          "opal",
+          "glisten",
+          "underwater",
+          "cosmos",
+          "sunbeam",
+          "enchant"
+        ]
+      },
+      "effects_v2": {
+        "action": {
+          "effect_values": [
+            "no_effect",
+            "candle",
+            "fire",
+            "prism",
+            "sparkle",
+            "opal",
+            "glisten",
+            "underwater",
+            "cosmos",
+            "sunbeam",
+            "enchant"
+          ]
+        },
+        "status": {
+          "effect": "no_effect",
+          "effect_values": [
+            "no_effect",
+            "candle",
+            "fire",
+            "prism",
+            "sparkle",
+            "opal",
+            "glisten",
+            "underwater",
+            "cosmos",
+            "sunbeam",
+            "enchant"
+          ]
+        }
+      },
+      "timed_effects": {
+        "status_values": [
+          "no_effect",
+          "sunrise",
+          "sunset"
+        ],
+        "status": "no_effect",
+        "effect_values": [
+          "no_effect",
+          "sunrise",
+          "sunset"
+        ]
+      },
+      "powerup": {
+        "preset": "safety",
+        "configured": true,
+        "on": {
+          "mode": "on",
+          "on": {
+            "on": true
+          }
+        },
+        "dimming": {
+          "mode": "dimming",
+          "dimming": {
+            "brightness": 100
+          }
+        },
+        "color": {
+          "mode": "color_temperature",
+          "color_temperature": {
+            "mirek": 367
+          }
+        }
+      },
+      "type": "light"
+    },
+    {
+      "id": "58cc6375-e24c-4537-a2d2-52f51f647391",
+      "id_v1": "/groups/81",
+      "children": [
+        {
+          "rid": "21125a74-5c71-4043-a2e2-2b2f39ec01c1",
+          "rtype": "device"
+        }
+      ],
+      "services": [
+        {
+          "rid": "aea789cf-8e3f-45fa-acea-b51419a4b2a0",
+          "rtype": "grouped_light"
+        }
+      ],
+      "metadata": {
+        "name": "Living room",
+        "archetype": "living_room"
+      },
+      "type": "room"
+    },
+    {
+      "id": "fccea4b3-ed36-46cd-a6bf-c920489e7f62",
+      "id_v1": "/scenes/moXYf-PktLC9IRHp",
+      "actions": [
+        {
+          "target": {
+            "rid": "24b6afd8-3bfb-4f20-a783-924bf836d6f4",
+            "rtype": "light"
+          },
+          "action": {
+            "on": {
+              "on": true
+            },
+            "dimming": {
+              "brightness": 78.66
+            },
+            "color": {
+              "xy": {
+                "x": 0.1532,
+                "y": 0.0475
+              }
+            }
+          }
+        }
+      ],
+      "palette": {
+        "color": [
+          {
+            "color": {
+              "xy": {
+                "x": 0.1532,
+                "y": 0.0476
+              }
+            },
+            "dimming": {
+              "brightness": 78.66
+            }
+          }
+        ],
+        "dimming": [],
+        "color_temperature": [],
+        "effects": [],
+        "effects_v2": []
+      },
+      "recall": {},
+      "metadata": {
+        "name": "Casa test blue"
+      },
+      "group": {
+        "rid": "58cc6375-e24c-4537-a2d2-52f51f647391",
+        "rtype": "room"
+      },
+      "speed": 0.5,
+      "auto_dynamic": false,
+      "status": {
+        "active": "inactive",
+        "last_recall": "2026-10-22T18:42:41.309Z"
+      },
+      "last_actions_update": {
+        "source": "clip"
+      },
+      "type": "scene"
+    },
+    {
+      "id": "ab948640-2d8f-48de-a0b4-25d7a6fb6cba",
+      "id_v1": "/lights/1",
+      "owner": {
+        "rid": "21125a74-5c71-4043-a2e2-2b2f39ec01c1",
+        "rtype": "device"
+      },
+      "status": "connected",
+      "type": "zigbee_connectivity"
+    },
+    {
+      "id": "c48d11ce-3db9-4259-aa21-3938f892e64a",
+      "owner": {
+        "rid": "78fc4c48-eed0-4bb1-a849-d95bcedbf134",
+        "rtype": "device"
+      },
+      "status": "connected",
+      "channel": {
+        "status": "set",
+        "value": "channel_25"
+      },
+      "type": "zigbee_connectivity"
+    }
+  ]
+}

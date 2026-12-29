@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-4 -4 128 128" width="1024" height="1024">
+<!-- Tilez's icon on its pages: the logo (app-icon-new.svg) in a white border. Written by scripts/make-app-icons.mjs. -->
+  <defs><clipPath id="logo"><rect width="120" height="120" rx="24"/></clipPath></defs>
+  <rect x="-4" y="-4" width="128" height="128" rx="28" fill="#FFFFFF"/>
+  <g clip-path="url(#logo)">
+    <path d="M0,0L58,0L58,35L35,58L0,58Z" fill="#339C0B"/>
+    <path d="M62,0L120,0L120,58L85,58L79,52L79,36L71,36L71,44L62,35Z" fill="#134500"/>
+    <path d="M0,62L35,62L35,87L58,87L58,120L0,120Z" fill="#134500"/>
+    <path d="M62,62L120,62L120,120L62,120L62,87L85,87L85,62Z" fill="#339C0B"/>
+  </g>
+</svg>

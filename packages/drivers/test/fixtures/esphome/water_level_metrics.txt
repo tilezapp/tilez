@@ -1,0 +1,24 @@
+#TYPE esphome_sensor_value gauge
+#TYPE esphome_sensor_failed gauge
+esphome_sensor_failed{id="sensor_voltage",node="water-level",friendly_name="Water Level",name="Sensor Voltage"} 0
+esphome_sensor_value{id="sensor_voltage",node="water-level",friendly_name="Water Level",name="Sensor Voltage",unit="V"} 0.979
+esphome_sensor_failed{id="loop_current",node="water-level",friendly_name="Water Level",name="Loop Current"} 0
+esphome_sensor_value{id="loop_current",node="water-level",friendly_name="Water Level",name="Loop Current",unit="mA"} 8.16
+esphome_sensor_failed{id="water_level",node="water-level",friendly_name="Water Level",name="Water Level"} 0
+esphome_sensor_value{id="water_level",node="water-level",friendly_name="Water Level",name="Water Level",unit="%"} 99
+esphome_sensor_failed{id="water_depth",node="water-level",friendly_name="Water Level",name="Water Depth"} 0
+esphome_sensor_value{id="water_depth",node="water-level",friendly_name="Water Level",name="Water Depth",unit="cm"} 130
+esphome_sensor_failed{id="wifi_signal",node="water-level",friendly_name="Water Level",name="WiFi Signal"} 0
+esphome_sensor_value{id="wifi_signal",node="water-level",friendly_name="Water Level",name="WiFi Signal",unit="dBm"} -74
+esphome_sensor_failed{id="uptime",node="water-level",friendly_name="Water Level",name="Uptime"} 0
+esphome_sensor_value{id="uptime",node="water-level",friendly_name="Water Level",name="Uptime",unit="s"} 604
+#TYPE esphome_binary_sensor_value gauge
+#TYPE esphome_binary_sensor_failed gauge
+esphome_binary_sensor_failed{id="sensor_fault",node="water-level",friendly_name="Water Level",name="Sensor Fault"} 0
+esphome_binary_sensor_value{id="sensor_fault",node="water-level",friendly_name="Water Level",name="Sensor Fault"} 0.000000
+#TYPE esphome_number_value gauge
+#TYPE esphome_number_failed gauge
+esphome_number_failed{id="calibration_empty_voltage",node="water-level",friendly_name="Water Level",name="Calibration Empty Voltage"} 0
+esphome_number_value{id="calibration_empty_voltage",node="water-level",friendly_name="Water Level",name="Calibration Empty Voltage"} 0.480000
+esphome_number_failed{id="calibration_full_voltage",node="water-level",friendly_name="Water Level",name="Calibration Full Voltage"} 0
+esphome_number_value{id="calibration_full_voltage",node="water-level",friendly_name="Water Level",name="Calibration Full Voltage"} 0.982667

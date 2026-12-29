@@ -1,0 +1,23 @@
+{
+  "name": "@tilez/server-core",
+  "version": "0.0.0",
+  "private": true,
+  "description": "What Tilez's Node servers share: the HTTP core with sessions and permissions, pairing, the admin password, hub releases, the dashboards, serving the app, GET /api/server.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./cli": "./src/cli/commands.ts",
+    "./testing": "./src/testing/test_service.ts",
+    "./testing/hub-release": "./src/testing/hub_release_fixture.ts"
+  },
+  "dependencies": {
+    "@tilez/model": "workspace:*",
+    "@tilez/util": "workspace:*",
+    "fastify": "5.12.7"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/ws": "8.18.1",
+    "ws": "8.18.3"
+  }
+}

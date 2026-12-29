@@ -1,0 +1,51 @@
+node_modules/
+dist/
+# The app's source maps, built but never shipped (apps/app/vite/source_maps_aside.ts).
+dist-maps/
+*.tsbuildinfo
+.DS_Store
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/launch.json
+!.vscode/tasks.json
+
+# Electron: the packaged Windows app (scripts/package-electron.mjs)
+apps/electron/out/
+
+# Android
+apps/android/.gradle/
+apps/android/build/
+apps/android/app/build/
+apps/android/local.properties
+apps/android/app/src/main/assets/www/
+
+# iOS (the Xcode project is generated from project.yml by XcodeGen)
+apps/ios/*.xcodeproj/
+apps/ios/Casa/www/
+apps/ios/Casa/Info.plist
+apps/ios/build/
+DerivedData/
+xcuserdata/
+
+# Where a local dashboard is (VITE_CASA_DASHBOARD_URL); a local copy with credentials
+apps/app/.env.local
+apps/app/public/local/
+
+# Local reference material: screenshots and comparison helpers
+.local/
+
+# tilez-hub's settings on a machine (apps/tilez-hub/casa.env.example); apps/casa-node/casa.env and
+# apps/server/casa.env until they are moved there (apps/tilez-hub/README.md, "Moving from …")
+apps/tilez-hub/casa.env
+apps/casa-node/casa.env
+apps/server/casa.env
+
+# What a Tilez Hub started from here keeps: dashboards, with passwords and tokens in them.
+/data/
+
+# Private keys (the release signing key, scripts/bundle-key.mjs): never in the repository.
+*.key
+
+# Obsidian, opened on docs/: per-machine settings and open notes
+docs/.obsidian/

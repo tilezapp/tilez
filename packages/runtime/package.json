@@ -1,0 +1,12 @@
+{
+  "name": "@tilez/runtime",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@tilez/driver-sdk": "workspace:*"
+  }
+}

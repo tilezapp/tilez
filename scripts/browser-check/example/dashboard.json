@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 4,
+  "connections": {
+    "hub": { "driver": "hubitat", "config": { "host": "127.0.0.1:8099", "appId": 1, "token": "made-up" } }
+  },
+  "grid": { "columns": 12, "rows": 8 },
+  "screens": [
+    {
+      "name": "Main",
+      "icon": "home",
+      "tiles": [
+        {
+          "type": "value",
+          "label": "To garden",
+          "layout": { "x": 1, "y": 1, "width": 3, "height": 2 },
+          "dataSource": { "connection": "hub", "params": { "device": "7", "attribute": "level" } },
+          "tap": { "kind": "screen", "screen": "Garden" }
+        },
+        {
+          "type": "value",
+          "label": "Push",
+          "layout": { "x": 4, "y": 1, "width": 3, "height": 2 },
+          "dataSources": {
+            "primary": { "connection": "hub", "params": { "device": "7", "attribute": "level" } },
+            "tap": { "connection": "hub", "params": { "device": "7" } }
+          },
+          "tap": { "kind": "command", "source": "tap", "command": "push", "argument": 2 }
+        },
+        {
+          "type": "light",
+          "label": "Hall",
+          "layout": { "x": 7, "y": 1, "width": 3, "height": 2 },
+          "dataSource": { "connection": "hub", "params": { "device": "8" } }
+        }
+      ]
+    },
+    {
+      "name": "Garden",
+      "icon": "tree",
+      "tiles": [
+        {
+          "type": "value",
+          "label": "Back",
+          "layout": { "x": 1, "y": 1, "width": 3, "height": 2 },
+          "dataSource": { "connection": "hub", "params": { "device": "7", "attribute": "level" } },
+          "tap": { "kind": "screen", "screen": "Main" }
+        }
+      ]
+    }
+  ]
+}

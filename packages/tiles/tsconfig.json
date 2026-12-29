@@ -1,0 +1,11 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    // DOM: the tiles draw on canvas and their views are React components.
+    "lib": ["ES2023", "DOM", "DOM.Iterable"],
+    "jsx": "react-jsx",
+    // The icons are a JSON module (view/icon_sets/free_icons.json).
+    "resolveJsonModule": true
+  },
+  "include": ["src", "test"]
+}

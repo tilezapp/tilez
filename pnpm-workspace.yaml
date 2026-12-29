@@ -1,0 +1,14 @@
+packages:
+  - apps/*
+  - packages/*
+  - templates/*
+
+# pnpm 10 blocks dependency install scripts unless listed here.
+# electron downloads its binary in postinstall; esbuild fetches its native binary.
+onlyBuiltDependencies:
+  - electron
+  - esbuild
+
+# protobufjs only prints a notice in its postinstall.
+ignoredBuiltDependencies:
+  - protobufjs

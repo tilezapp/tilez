@@ -1,0 +1,98 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Electron: main (built bundle)",
+      "type": "node",
+      "request": "launch",
+      "cwd": "${workspaceFolder}/apps/electron",
+      "runtimeExecutable": "${workspaceFolder}/apps/electron/node_modules/.bin/electron",
+      "windows": {
+        "runtimeExecutable": "${workspaceFolder}/apps/electron/node_modules/.bin/electron.cmd"
+      },
+      "runtimeArgs": [
+        ".",
+        "--remote-debugging-port=9222"
+      ],
+      "env": {
+        "ELECTRON_RUN_AS_NODE": null
+      },
+      "outFiles": [
+        "${workspaceFolder}/apps/electron/dist/**/*.js"
+      ],
+      "skipFiles": [
+        "<node_internals>/**"
+      ],
+      "preLaunchTask": "build:app",
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "Electron: main (Vite dev server)",
+      "type": "node",
+      "request": "launch",
+      "cwd": "${workspaceFolder}/apps/electron",
+      "runtimeExecutable": "${workspaceFolder}/apps/electron/node_modules/.bin/electron",
+      "windows": {
+        "runtimeExecutable": "${workspaceFolder}/apps/electron/node_modules/.bin/electron.cmd"
+      },
+      "runtimeArgs": [
+        ".",
+        "--remote-debugging-port=9222"
+      ],
+      "env": {
+        "ELECTRON_RUN_AS_NODE": null,
+        "CASA_DEV_URL": "http://localhost:5173/"
+      },
+      "outFiles": [
+        "${workspaceFolder}/apps/electron/dist/**/*.js"
+      ],
+      "skipFiles": [
+        "<node_internals>/**"
+      ],
+      "preLaunchTask": "dev:app",
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "Electron: renderer (attach)",
+      "type": "chrome",
+      "request": "attach",
+      "port": 9222,
+      "webRoot": "${workspaceFolder}/apps/app",
+      "timeout": 30000
+    },
+    {
+      "name": "Android: WebView (built bundle)",
+      "type": "chrome",
+      "request": "attach",
+      "port": 9223,
+      "webRoot": "${workspaceFolder}/apps/app",
+      "urlFilter": "https://appassets.androidplatform.net/*",
+      "pathMapping": {
+        "/www": "${workspaceFolder}/apps/android/app/src/main/assets/www",
+        "/src": "${workspaceFolder}/apps/app/src"
+      },
+      "preLaunchTask": "android:debug",
+      "timeout": 30000
+    },
+    {
+      "name": "Android: WebView (Vite dev server)",
+      "type": "chrome",
+      "request": "attach",
+      "port": 9223,
+      "webRoot": "${workspaceFolder}/apps/app",
+      "urlFilter": "http://localhost:5173/*",
+      "preLaunchTask": "android:debug:dev",
+      "timeout": 30000
+    }
+  ],
+  "compounds": [
+    {
+      "name": "Electron: main + renderer (Vite dev server)",
+      "configurations": [
+        "Electron: main (Vite dev server)",
+        "Electron: renderer (attach)"
+      ],
+      "stopAll": true
+    }
+  ]
+}

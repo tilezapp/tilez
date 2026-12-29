@@ -1,0 +1,47 @@
+{
+  "name": "@tilez/app",
+  "version": "1.0.6.12293",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./*": "./src/*"
+  },
+  "scripts": {
+    "dev": "vite --port 5173 --strictPort",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@chakra-ui/react": "^3.29.0",
+    "@codemirror/lang-json": "^6.0.2",
+    "@codemirror/language": "^6.13.1",
+    "@codemirror/lint": "^6.9.7",
+    "@codemirror/state": "^6.7.6",
+    "@codemirror/theme-one-dark": "^6.1.3",
+    "@codemirror/view": "^6.43.14",
+    "@emotion/react": "^11.14.0",
+    "@emotion/styled": "^11.14.1",
+    "@lezer/common": "^1.5.3",
+    "@tanstack/react-query": "^5.87.4",
+    "@tilez/bridge": "workspace:*",
+    "@tilez/driver-host": "workspace:*",
+    "@tilez/driver-sdk": "workspace:*",
+    "@tilez/drivers": "workspace:*",
+    "@tilez/layout": "workspace:*",
+    "@tilez/model": "workspace:*",
+    "@tilez/runtime": "workspace:*",
+    "@tilez/tiles": "workspace:*",
+    "@tilez/util": "workspace:*",
+    "@tilez/video": "workspace:*",
+    "codemirror": "^6.0.2",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "uqr": "0.1.2"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.1.2",
+    "vite": "8.3.4"
+  }
+}

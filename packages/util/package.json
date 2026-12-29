@@ -1,0 +1,10 @@
+{
+  "name": "@tilez/util",
+  "version": "0.0.0",
+  "private": true,
+  "description": "General-purpose helpers with no knowledge of Tilez: bytes, base64, clocks, number and date formats, XML, IP address ranges.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  }
+}

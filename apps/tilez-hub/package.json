@@ -1,0 +1,32 @@
+{
+  "name": "@tilez/tilez-hub",
+  "version": "1.0.6.12293",
+  "private": true,
+  "description": "tilez-hub, the Tilez Hub on a home device: pairing or local users, the app bundle for browsers, the bridge module that lets a browser dashboard reach the LAN, the dashboards it keeps, the mDNS announcement.",
+  "type": "module",
+  "scripts": {
+    "build": "tsc -p tsconfig.json && rolldown -c rolldown.config.mjs",
+    "start": "node dist/main.cjs",
+    "pair": "node dist/cli.cjs pair"
+  },
+  "dependencies": {
+    "@tilez/bridge": "workspace:*",
+    "@tilez/bridge-node": "workspace:*",
+    "@tilez/display-protocol": "workspace:*",
+    "@tilez/driver-host": "workspace:*",
+    "@tilez/driver-sdk": "workspace:*",
+    "@tilez/drivers": "workspace:*",
+    "@tilez/iridium-ts": "workspace:*",
+    "@tilez/layout": "workspace:*",
+    "@tilez/model": "workspace:*",
+    "@tilez/runtime": "workspace:*",
+    "@tilez/server-core": "workspace:*",
+    "@tilez/util": "workspace:*",
+    "ws": "8.18.3"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/ws": "8.18.1",
+    "rolldown": "1.2.13"
+  }
+}

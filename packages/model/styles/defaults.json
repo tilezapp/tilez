@@ -1,0 +1,92 @@
+{
+    "background": "#000000",
+    "grid": {
+        "margin": 4,
+        "spacing": 6
+    },
+    "tileStyle": {
+        "background": "#151515",
+        "padding": 5,
+        "radius": 4,
+        "border": "none",
+        "borderWidth": 2,
+        "title": "#ffffe0",
+        "titleHeight": 26,
+        "titleBackground": "none",
+        "titleUppercase": true,
+        "titleAlign": "center",
+        "titlePosition": "top",
+        "gaugeStyle": "ticks",
+        "valueAlign": "center",
+        "captionSize": 60,
+        "captionColor": "#808080",
+        "iconPosition": "top-right",
+        "iconSize": 30,
+        "iconBackground": "none",
+        "iconRadius": 0,
+        "iconMargin": 0,
+        "showBackground": true,
+        "shadow": false,
+        "shadowColor": "#30000000",
+        "shadowX": 0,
+        "shadowY": 0,
+        "shadowBlur": 2
+    },
+    "tileOptions": {
+        "value": {
+            "unitSize": 100,
+            "unitPosition": "right-top",
+            "gauge": {
+                "colors": "red-green"
+            },
+            "sparkline": {
+                "color": "#ffffff",
+                "lineWidth": 1,
+                "fill": false,
+                "placement": "below"
+            }
+        },
+        "graph": {
+            "graph": {
+                "lineWidth": 1,
+                "timeAxis": true,
+                "valueAxis": true,
+                "grid": true,
+                "legend": true,
+                "barValues": false
+            }
+        },
+        "solar": {
+            "design": "quiet"
+        },
+        "thermostat": {
+            "gauge": {
+                "colors": "blue-yellow-red"
+            }
+        },
+        "image": {
+            "fit": "cover"
+        },
+        "switch": {
+            "onColor": "#ffff00",
+            "offColor": "#808080"
+        },
+        "table": {
+            "boldFirstRow": false,
+            "rowLines": "none",
+            "columnLines": "none"
+        },
+        "status": {
+            "show": "both"
+        },
+        "text": {
+            "size": 20,
+            "align": "center",
+            "valign": "center",
+            "wrap": true
+        },
+        "clock": {
+            "face": "digital"
+        }
+    }
+}

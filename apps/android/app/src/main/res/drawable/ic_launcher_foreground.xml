@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The logo's quadrants, running on past its edge: the adaptive icon's foreground. Written by scripts/make-app-icons.mjs from apps/app/public/app-icon-new.svg. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <group
+        android:scaleX="0.600000"
+        android:scaleY="0.600000"
+        android:translateX="18.0000"
+        android:translateY="18.0000">
+        <path android:fillColor="#339C0B" android:pathData="M-30,-30L58,-30L58,35L35,58L-30,58Z" />
+        <path android:fillColor="#134500" android:pathData="M62,-30L150,-30L150,58L85,58L79,52L79,36L71,36L71,44L62,35Z" />
+        <path android:fillColor="#134500" android:pathData="M-30,62L35,62L35,87L58,87L58,150L-30,150Z" />
+        <path android:fillColor="#339C0B" android:pathData="M62,62L150,62L150,150L62,150L62,87L85,87L85,62Z" />
+    </group>
+</vector>

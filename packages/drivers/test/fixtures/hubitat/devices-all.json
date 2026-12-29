@@ -1,0 +1,4 @@
+[
+  {"name":"Light | Bureau","label":"Light | Bureau","type":"Virtual Switch","id":"7","date":"2026-10-14T18:34:34+0000","model":null,"manufacturer":null,"room":"Office","roomId":2,"capabilities":["Switch","Refresh"],"attributes":{"switch":"off","dataType":"ENUM","values":["on","off"]},"commands":[{"command":"off"},{"command":"on"},{"command":"refresh"}]},
+  {"name":"Light | Bathroom","label":"Light | Bathroom","type":"Virtual Switch","id":"8","date":"2026-10-15T07:11:05+0000","model":null,"manufacturer":null,"room":"Badkamer","roomId":1,"capabilities":["Switch","Refresh"],"attributes":{"switch":"off","dataType":"ENUM","values":["on","off"]},"commands":[{"command":"off"},{"command":"on"},{"command":"refresh"}]}
+]

@@ -1,0 +1,14 @@
+{
+  "name": "@tilez/display-protocol",
+  "version": "0.0.0",
+  "private": true,
+  "description": "How a display (a touchscreen without a browser) and the Tilez Hub talk: the messages, the pictures and QOI, with test cases the firmware runs too (docs/specs/displays.md DY-30, DY-31).",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./testing": "./src/simulated_display.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.2"
+  }
+}

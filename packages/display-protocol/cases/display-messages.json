@@ -1,0 +1,68 @@
+[
+  {
+    "name": "hello, with a token",
+    "text": "{\"type\":\"hello\",\"protocol\":1,\"display\":{\"id\":\"a1b2c3d4e5f6\",\"board\":\"4b\",\"firmware\":\"1.0.6.12191\",\"width\":720,\"height\":720,\"formats\":[\"qoi\",\"jpeg\"]},\"token\":\"t0k3n\"}",
+    "ok": true,
+    "message": { "type": "hello", "protocol": 1, "display": { "id": "a1b2c3d4e5f6", "board": "4b", "firmware": "1.0.6.12191", "width": 720, "height": 720, "formats": ["qoi", "jpeg"] }, "token": "t0k3n" }
+  },
+  {
+    "name": "hello without a token, from a display that has not joined; a format it names that is not known is left out, and so is a field",
+    "text": "{\"type\":\"hello\",\"protocol\":1,\"display\":{\"id\":\"a1b2c3d4e5f6\",\"board\":\"4b\",\"firmware\":\"1.0.6.12191\",\"width\":720,\"height\":720,\"formats\":[\"webp\",\"qoi\"],\"battery\":80},\"later\":true}",
+    "ok": true,
+    "message": { "type": "hello", "protocol": 1, "display": { "id": "a1b2c3d4e5f6", "board": "4b", "firmware": "1.0.6.12191", "width": 720, "height": 720, "formats": ["qoi"] } }
+  },
+  {
+    "name": "hello with a protocol that is not a version",
+    "text": "{\"type\":\"hello\",\"protocol\":0,\"display\":{\"id\":\"a1\",\"board\":\"4b\",\"firmware\":\"1\",\"width\":720,\"height\":720,\"formats\":[]}}",
+    "ok": false
+  },
+  {
+    "name": "hello with no size",
+    "text": "{\"type\":\"hello\",\"protocol\":1,\"display\":{\"id\":\"a1\",\"board\":\"4b\",\"firmware\":\"1\",\"formats\":[\"qoi\"]}}",
+    "ok": false
+  },
+  {
+    "name": "join, with the PIN typed",
+    "text": "{\"type\":\"join\",\"pin\":\"482913\"}",
+    "ok": true,
+    "message": { "type": "join", "pin": "482913" }
+  },
+  {
+    "name": "join, asking for a code to show",
+    "text": "{\"type\":\"join\"}",
+    "ok": true,
+    "message": { "type": "join" }
+  },
+  {
+    "name": "a touch down, in the display's pixels",
+    "text": "{\"type\":\"touch\",\"phase\":\"down\",\"x\":447,\"y\":706}",
+    "ok": true,
+    "message": { "type": "touch", "phase": "down", "x": 447, "y": 706 }
+  },
+  {
+    "name": "a touch with an unknown phase",
+    "text": "{\"type\":\"touch\",\"phase\":\"hold\",\"x\":1,\"y\":1}",
+    "ok": false
+  },
+  {
+    "name": "a touch with a place that is not whole",
+    "text": "{\"type\":\"touch\",\"phase\":\"up\",\"x\":1.5,\"y\":1}",
+    "ok": false
+  },
+  {
+    "name": "a picture drawn",
+    "text": "{\"type\":\"drawn\",\"picture\":4294967295}",
+    "ok": true,
+    "message": { "type": "drawn", "picture": 4294967295 }
+  },
+  {
+    "name": "an unknown type: dropped",
+    "text": "{\"type\":\"battery\",\"level\":80}",
+    "ok": false
+  },
+  {
+    "name": "not JSON",
+    "text": "hello",
+    "ok": false
+  }
+]

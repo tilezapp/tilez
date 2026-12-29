@@ -1,0 +1,34 @@
+{
+  "source": "noiseprotocol 0.3.1 (Python), as aioesphomeapi uses it, with fixed ephemeral keys",
+  "protocol": "Noise_NNpsk0_25519_ChaChaPoly_SHA256",
+  "vectors": [
+    {
+      "psk": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "initiatorEphemeral": "404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f",
+      "responderEphemeral": "808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9f",
+      "prologue": "4e6f697365415049496e69740000",
+      "message1": "79a631eede1bf9c98f12032cdeadd0e7a079398fc786b88cc846ec89af85a51af6140b42e9427aa9d3e7d6d9506e1613",
+      "message2": "493e82fc74464a59268817623d2053c5eb8e2cc4a988b4fee179ec6b010d531df8dd769f6865dda59e90b81a8de78a4c",
+      "handshakeHash": "fbcf628d666fa7a894ddb6c04a5633e92130786639a8f34d95cef2e0fc57e096",
+      "clientText": "0001000568656c6c6f",
+      "clientCipher1": "8f4ed6ab05ed37e00c8279c1bfe60e8d4ca35a8c8dc005c8ff",
+      "clientCipher2": "b1b0a5c02df2e9b823acc0f586ba93f507d97f667a16f3572d",
+      "serverText": "00020000",
+      "serverCipher1": "ece3d0ad4f2d511c806e1dfdaa998c955fac2830"
+    },
+    {
+      "psk": "0000000000000000000000000000000000000000000000000000000000000000",
+      "initiatorEphemeral": "1111111111111111111111111111111111111111111111111111111111111111",
+      "responderEphemeral": "2222222222222222222222222222222222222222222222222222222222222222",
+      "prologue": "4e6f697365415049496e69740000",
+      "message1": "7b4e909bbe7ffe44c465a220037d608ee35897d31ef972f07f74892cb0f73f1374dad7c1fff2bd7faa65ad4ac3b80bb9",
+      "message2": "0faa684ed28867b97f4a6a2dee5df8ce974e76b7018e3f22a1c4cf2678570f2018f3a45d4a00f877883e965986ec1c6f",
+      "handshakeHash": "bf273c927675c0d221dae5ad35acaeb8bc6c23f67325304d04521fd214c22909",
+      "clientText": "00070000",
+      "clientCipher1": "0954dac8c49f79399dcf50e6452e3717dd544434",
+      "clientCipher2": "102c0254c0940942ac1cd395a2b0b9acdae93fb1",
+      "serverText": "00080003616263",
+      "serverCipher1": "0c55166c06d970aec32c49a328f40ac61ecc7797892fc4"
+    }
+  ]
+}

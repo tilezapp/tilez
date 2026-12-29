@@ -1,0 +1,17 @@
+name: An idea
+description: Something new, or something that should work differently
+labels: [enhancement]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What you would like
+      description: What you want to do at home, and what Tilez does now. That says more than a solution, but add one if you have it.
+    validations:
+      required: true
+  - type: checkboxes
+    id: help
+    attributes:
+      label: Would you like to work on it yourself?
+      options:
+        - label: "Yes: tell me first whether it fits."

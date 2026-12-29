@@ -1,0 +1,67 @@
+{
+  "246c6ba3-9196-485f-a59a-afaad18fb8a9": {
+    "id": "246c6ba3-9196-485f-a59a-afaad18fb8a9",
+    "name": "Master Bedroom",
+    "parent": "fe4bd65d-a2ee-4385-af4e-88c34759c27f"
+  },
+  "a0f69252-f944-4da7-a3e4-ab3b9749d7d1": {
+    "id": "a0f69252-f944-4da7-a3e4-ab3b9749d7d1",
+    "name": "Bedroom",
+    "parent": "fe4bd65d-a2ee-4385-af4e-88c34759c27f"
+  },
+  "7696e66b-b08b-41e2-a8db-0581cee54e9b": {
+    "id": "7696e66b-b08b-41e2-a8db-0581cee54e9b",
+    "name": "Garage",
+    "parent": "8c47f2f1-fade-4483-a65d-d59c760826d3"
+  },
+  "fe4bd65d-a2ee-4385-af4e-88c34759c27f": {
+    "id": "fe4bd65d-a2ee-4385-af4e-88c34759c27f",
+    "name": "First Floor",
+    "parent": "8c47f2f1-fade-4483-a65d-d59c760826d3"
+  },
+  "4de94a82-f98e-45a9-a56a-3c2567004a19": {
+    "id": "4de94a82-f98e-45a9-a56a-3c2567004a19",
+    "name": "Basement",
+    "parent": "8c47f2f1-fade-4483-a65d-d59c760826d3"
+  },
+  "1836bb5f-a5de-4f00-ab97-23f56cf68ec5": {
+    "id": "1836bb5f-a5de-4f00-ab97-23f56cf68ec5",
+    "name": "Bathroom",
+    "parent": "fe4bd65d-a2ee-4385-af4e-88c34759c27f"
+  },
+  "87df1d4d-d235-464a-ad05-b9c4cc2a4296": {
+    "id": "87df1d4d-d235-464a-ad05-b9c4cc2a4296",
+    "name": "Bedroom",
+    "parent": "4de94a82-f98e-45a9-a56a-3c2567004a19"
+  },
+  "769a58c9-2f31-44e8-a9c7-66818646c654": {
+    "id": "769a58c9-2f31-44e8-a9c7-66818646c654",
+    "name": "Living Room",
+    "parent": "fe4bd65d-a2ee-4385-af4e-88c34759c27f"
+  },
+  "7f620619-d920-48ab-a70f-5f5400db6e00": {
+    "id": "7f620619-d920-48ab-a70f-5f5400db6e00",
+    "name": "Terrace",
+    "parent": "8c47f2f1-fade-4483-a65d-d59c760826d3"
+  },
+  "e6aecf56-7677-4e8f-aa18-e41d4b2af67a": {
+    "id": "e6aecf56-7677-4e8f-aa18-e41d4b2af67a",
+    "name": "Kitchen",
+    "parent": "fe4bd65d-a2ee-4385-af4e-88c34759c27f"
+  },
+  "c416c10f-1e1a-41a8-af53-9a1f29735738": {
+    "id": "c416c10f-1e1a-41a8-af53-9a1f29735738",
+    "name": "Attic",
+    "parent": "8c47f2f1-fade-4483-a65d-d59c760826d3"
+  },
+  "8c47f2f1-fade-4483-a65d-d59c760826d3": {
+    "id": "8c47f2f1-fade-4483-a65d-d59c760826d3",
+    "name": "Home",
+    "parent": null
+  },
+  "5241a348-eac5-4d36-aa38-d627b1d3bd54": {
+    "id": "5241a348-eac5-4d36-aa38-d627b1d3bd54",
+    "name": "Bathroom",
+    "parent": "4de94a82-f98e-45a9-a56a-3c2567004a19"
+  }
+}

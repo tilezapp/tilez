@@ -1,0 +1,9 @@
+{
+  "port": 8099,
+  "appId": 1,
+  "devices": [
+    { "id": "7", "label": "Doorbell button", "attributes": { "level": 42, "switch": "off" }, "commands": ["push", "refresh", "setLevel", "on", "off"] },
+    { "id": "8", "label": "Hall light", "attributes": { "switch": "off" }, "commands": ["on", "off", "refresh"] },
+    { "id": "9", "label": "Broken", "attributes": { "level": 1 }, "commands": ["push", "refresh"], "fails": true }
+  ]
+}

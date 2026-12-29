@@ -1,0 +1,13 @@
+{
+  "name": "@tilez/iridium-ts",
+  "version": "0.0.0",
+  "private": true,
+  "description": "A time-series database for Node.js on top of the built-in node:sqlite: tagged series, time windows, gap filling, rollups and retention. Knows nothing of Tilez.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0"
+  }
+}

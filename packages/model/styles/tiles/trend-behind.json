@@ -1,0 +1,20 @@
+{
+    "name": "Spark behind",
+    "order": 130,
+    "types": [
+        "value"
+    ],
+    "shape": "wide",
+    "style": {
+        "valueAlign": "left",
+        "titleAlign": "left",
+        "titleUppercase": false
+    },
+    "options": {
+        "gauge": null,
+        "sparkline": {
+            "placement": "behind",
+            "fill": true
+        }
+    }
+}

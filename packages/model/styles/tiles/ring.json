@@ -1,0 +1,19 @@
+{
+    "name": "Ring",
+    "order": 150,
+    "types": [
+        "value"
+    ],
+    "shape": "square",
+    "style": {
+        "gaugeStyle": "ring"
+    },
+    "options": {
+        "gauge": {
+            "coloring": "single",
+            "color": "#4fb3ff",
+            "track": "#2a3550"
+        },
+        "sparkline": null
+    }
+}

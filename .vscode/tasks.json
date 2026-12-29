@@ -1,0 +1,97 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "build:web",
+      "type": "shell",
+      "command": "pnpm build:web",
+      "problemMatcher": []
+    },
+    {
+      "label": "build:electron",
+      "type": "shell",
+      "command": "pnpm build:electron",
+      "problemMatcher": "$tsc"
+    },
+    {
+      "label": "build:app",
+      "dependsOrder": "sequence",
+      "dependsOn": [
+        "build:web",
+        "build:electron"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "dev:web",
+      "type": "shell",
+      "command": "pnpm dev:web",
+      "isBackground": true,
+      "problemMatcher": {
+        "pattern": {
+          "regexp": "^$"
+        },
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": "VITE v",
+          "endsPattern": "Local:"
+        }
+      }
+    },
+    {
+      "label": "dev:app",
+      "dependsOn": [
+        "dev:web",
+        "build:electron"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "android:sync",
+      "type": "shell",
+      "command": "node scripts/sync-web.mjs android",
+      "problemMatcher": []
+    },
+    {
+      "label": "android:assemble",
+      "type": "shell",
+      "command": "./gradlew assembleDebug",
+      "options": { "cwd": "${workspaceFolder}/apps/android" },
+      "windows": { "command": ".\\gradlew.bat assembleDebug" },
+      "problemMatcher": []
+    },
+    {
+      "label": "android:start",
+      "type": "shell",
+      "command": "node scripts/android-debug.mjs --install",
+      "problemMatcher": []
+    },
+    {
+      "label": "android:start:dev",
+      "type": "shell",
+      "command": "node scripts/android-debug.mjs --install --dev",
+      "problemMatcher": []
+    },
+    {
+      "label": "android:debug",
+      "dependsOrder": "sequence",
+      "dependsOn": [
+        "build:web",
+        "android:sync",
+        "android:assemble",
+        "android:start"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "android:debug:dev",
+      "dependsOrder": "sequence",
+      "dependsOn": [
+        "dev:web",
+        "android:assemble",
+        "android:start:dev"
+      ],
+      "problemMatcher": []
+    }
+  ]
+}

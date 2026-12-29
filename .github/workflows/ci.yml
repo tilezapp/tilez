@@ -1,0 +1,124 @@
+name: CI
+
+# Every change: typecheck, tests, the builds of the app and of Tilez Hub, the hub in Chrome, and the
+# Android and iOS shells built. It needs no secrets, so it runs the same on a fork.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  ELECTRON_SKIP_BINARY_DOWNLOAD: "1"
+
+jobs:
+  # The app is built once and used by every other job.
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6 # the version comes from "packageManager"
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm typecheck
+      - run: pnpm test
+      - run: pnpm build:web
+      - run: pnpm build:electron
+      - uses: actions/upload-artifact@v7
+        with:
+          name: web-dist
+          path: apps/app/dist
+          if-no-files-found: error
+          retention-days: 1
+
+  # Tilez Hub with Chrome as the browser: the conformance suite and the driver sandbox check.
+  hub:
+    needs: web
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v8
+        with:
+          name: web-dist
+          path: apps/app/dist
+      - run: pnpm --filter @tilez/tilez-hub build
+      - name: Conformance suite and sandbox check in Chrome through the hub
+        run: |
+          export CASA_DATA="$RUNNER_TEMP/casa-data"
+          # The suite's peers run on this machine, which the hub's network policy refuses by default.
+          node apps/tilez-hub/dist/cli.cjs pairing code
+          CASA_PROXY_ADDRESSES=off CASA_NET_ALLOW=127.0.0.1 node apps/tilez-hub/dist/main.cjs > "$RUNNER_TEMP/server.log" 2>&1 &
+          for attempt in $(seq 1 30); do curl -s -o /dev/null http://127.0.0.1:8080/ && break; sleep 1; done
+          node scripts/server-browser.mjs --url http://localhost:8080/ --headless --no-sandbox
+          node scripts/conformance-report.mjs --port 9230 --soak 3
+      - name: The hub's log
+        if: always()
+        run: cat "$RUNNER_TEMP/server.log"
+
+  android:
+    needs: web
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+      - uses: actions/download-artifact@v8
+        with:
+          name: web-dist
+          path: apps/app/dist
+      - run: node scripts/sync-web.mjs android
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "21"
+      - uses: gradle/actions/setup-gradle@v6
+      - run: ./gradlew assembleDebug
+        working-directory: apps/android
+
+  # For the simulator, without signing.
+  ios:
+    needs: web
+    runs-on: macos-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+      - uses: actions/download-artifact@v8
+        with:
+          name: web-dist
+          path: apps/app/dist
+      - run: node scripts/sync-web.mjs ios
+      - run: brew install xcodegen
+      - run: xcodegen generate
+        working-directory: apps/ios
+      - run: >
+          xcodebuild build
+          -project Casa.xcodeproj
+          -scheme Casa
+          -configuration Debug
+          -sdk iphonesimulator
+          -destination 'generic/platform=iOS Simulator'
+          -derivedDataPath build
+          CODE_SIGNING_ALLOWED=NO
+        working-directory: apps/ios

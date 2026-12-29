@@ -1,0 +1,15 @@
+{
+    "name": "Trend below",
+    "order": 120,
+    "types": [
+        "value"
+    ],
+    "shape": "wide",
+    "style": {},
+    "options": {
+        "gauge": null,
+        "sparkline": {
+            "placement": "below"
+        }
+    }
+}

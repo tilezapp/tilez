@@ -1,0 +1,8 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    // node: the tests read the test cases, and the simulated display uses the standard WebSocket, which Node has. The protocol itself uses no Node or DOM API.
+    "types": ["node"]
+  },
+  "include": ["src", "test"]
+}

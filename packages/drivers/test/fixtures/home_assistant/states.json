@@ -1,0 +1,303 @@
+[
+  {
+    "entity_id": "light.living_room_shade_living",
+    "state": "on",
+    "attributes": {
+      "min_color_temp_kelvin": 2237,
+      "max_color_temp_kelvin": 6535,
+      "effect_list": [
+        "off",
+        "candle",
+        "fire",
+        "prism",
+        "sparkle",
+        "opal",
+        "glisten",
+        "underwater",
+        "cosmos",
+        "sunbeam",
+        "enchant",
+        "sunrise",
+        "sunset"
+      ],
+      "supported_color_modes": [
+        "color_temp",
+        "xy"
+      ],
+      "effect": "off",
+      "color_mode": "color_temp",
+      "brightness": 255,
+      "color_temp_kelvin": 3571,
+      "hs_color": [
+        27.105,
+        43.253
+      ],
+      "rgb_color": [
+        255,
+        195,
+        145
+      ],
+      "xy_color": [
+        0.448,
+        0.373
+      ],
+      "mode": "normal",
+      "dynamics": "none",
+      "friendly_name": "Shade Living",
+      "supported_features": 44
+    },
+    "last_changed": "2026-10-30T17:24:36.475090+00:00",
+    "last_updated": "2026-10-30T17:24:36.475090+00:00"
+  },
+  {
+    "entity_id": "light.living_room_living_room",
+    "state": "on",
+    "attributes": {
+      "min_color_temp_kelvin": 2237,
+      "max_color_temp_kelvin": 6535,
+      "supported_color_modes": [
+        "color_temp",
+        "xy"
+      ],
+      "color_mode": "color_temp",
+      "brightness": 255,
+      "color_temp_kelvin": 3571,
+      "hs_color": [
+        27.105,
+        43.253
+      ],
+      "rgb_color": [
+        255,
+        195,
+        145
+      ],
+      "xy_color": [
+        0.448,
+        0.373
+      ],
+      "is_hue_group": true,
+      "hue_scenes": [
+        "Casa test blue"
+      ],
+      "hue_type": "room",
+      "lights": [
+        "Shade Living"
+      ],
+      "entity_id": [
+        "light.living_room_shade_living"
+      ],
+      "dynamics": false,
+      "friendly_name": "Living room",
+      "supported_features": 40
+    },
+    "last_changed": "2026-10-30T17:24:36.475692+00:00",
+    "last_updated": "2026-10-30T17:24:36.475692+00:00"
+  },
+  {
+    "entity_id": "climate.anna",
+    "state": "heat_cool",
+    "attributes": {
+      "hvac_modes": [
+        "auto",
+        "heat_cool"
+      ],
+      "min_temp": 39,
+      "max_temp": 86,
+      "target_temp_step": 0.1,
+      "preset_modes": [
+        "asleep",
+        "away",
+        "vacation",
+        "no_frost",
+        "home"
+      ],
+      "current_temperature": 73,
+      "target_temp_high": 86,
+      "target_temp_low": 72,
+      "hvac_action": "idle",
+      "preset_mode": "home",
+      "friendly_name": "Anna",
+      "supported_features": 18
+    },
+    "last_changed": "2026-10-30T17:24:36.493485+00:00",
+    "last_updated": "2026-10-30T17:24:36.493485+00:00"
+  },
+  {
+    "entity_id": "water_heater.opentherm_domestic_hot_water",
+    "state": "off",
+    "attributes": {
+      "min_temp": 95,
+      "max_temp": 140,
+      "target_temp_step": 1,
+      "current_temperature": 127,
+      "temperature": 131,
+      "target_temp_high": null,
+      "target_temp_low": null,
+      "friendly_name": "OpenTherm Domestic hot water",
+      "supported_features": 1
+    },
+    "last_changed": "2026-10-30T17:24:36.499126+00:00",
+    "last_updated": "2026-10-30T17:24:36.499126+00:00"
+  },
+  {
+    "entity_id": "sensor.anna_temperature",
+    "state": "72.68",
+    "attributes": {
+      "state_class": "measurement",
+      "unit_of_measurement": "°F",
+      "device_class": "temperature",
+      "friendly_name": "Anna Temperature"
+    },
+    "last_changed": "2026-10-30T17:24:36.496265+00:00",
+    "last_updated": "2026-10-30T17:24:36.496265+00:00"
+  },
+  {
+    "entity_id": "sensor.kitchen_indoor_airgradient_carbon_dioxide",
+    "state": "754",
+    "attributes": {
+      "state_class": "measurement",
+      "unit_of_measurement": "ppm",
+      "device_class": "carbon_dioxide",
+      "friendly_name": "Indoor AirGradient Carbon dioxide"
+    },
+    "last_changed": "2026-10-30T17:30:36.222302+00:00",
+    "last_updated": "2026-10-30T17:30:36.222302+00:00"
+  },
+  {
+    "entity_id": "sensor.backup_backup_manager_state",
+    "state": "idle",
+    "attributes": {
+      "options": [
+        "idle",
+        "create_backup",
+        "blocked",
+        "receive_backup",
+        "restore_backup"
+      ],
+      "device_class": "enum",
+      "friendly_name": "Backup Backup Manager state"
+    },
+    "last_changed": "2026-10-30T17:24:52.773724+00:00",
+    "last_updated": "2026-10-30T17:24:52.773724+00:00"
+  },
+  {
+    "entity_id": "sensor.sun_next_dawn",
+    "state": "2026-10-31T12:52:37+00:00",
+    "attributes": {
+      "device_class": "timestamp",
+      "friendly_name": "Sun Next dawn"
+    },
+    "last_changed": "2026-10-30T17:24:35.467676+00:00",
+    "last_updated": "2026-10-30T17:24:35.467676+00:00"
+  },
+  {
+    "entity_id": "binary_sensor.patio_motion",
+    "state": "on",
+    "attributes": {
+      "attribution": "Powered by UniFi Protect Server",
+      "device_class": "motion",
+      "friendly_name": "Driveway Cam Motion"
+    },
+    "last_changed": "2026-10-30T17:32:28.016811+00:00",
+    "last_updated": "2026-10-30T17:32:28.016811+00:00"
+  },
+  {
+    "entity_id": "switch.opentherm_cooling",
+    "state": "off",
+    "attributes": {
+      "friendly_name": "OpenTherm Cooling"
+    },
+    "last_changed": "2026-10-30T17:24:36.498687+00:00",
+    "last_updated": "2026-10-30T17:24:36.498687+00:00"
+  },
+  {
+    "entity_id": "number.kitchen_indoor_airgradient_led_bar_brightness",
+    "state": "10",
+    "attributes": {
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "mode": "auto",
+      "unit_of_measurement": "%",
+      "friendly_name": "Indoor AirGradient LED bar brightness"
+    },
+    "last_changed": "2026-10-30T17:24:36.456396+00:00",
+    "last_updated": "2026-10-30T17:24:36.456396+00:00"
+  },
+  {
+    "entity_id": "select.anna_thermostat_schedule",
+    "state": "off",
+    "attributes": {
+      "options": [
+        "off",
+        "Thermostat schedule"
+      ],
+      "friendly_name": "Anna Thermostat schedule"
+    },
+    "last_changed": "2026-10-30T17:24:36.494817+00:00",
+    "last_updated": "2026-10-30T17:24:36.494817+00:00"
+  },
+  {
+    "entity_id": "button.kitchen_indoor_airgradient_test_led_bar",
+    "state": "unknown",
+    "attributes": {
+      "friendly_name": "Indoor AirGradient Test LED bar"
+    },
+    "last_changed": "2026-10-30T17:24:36.455664+00:00",
+    "last_updated": "2026-10-30T17:24:36.455664+00:00"
+  },
+  {
+    "entity_id": "scene.living_room_living_room_casa_test_blue",
+    "state": "unknown",
+    "attributes": {
+      "group_name": "Living room",
+      "group_type": "room",
+      "name": "Casa test blue",
+      "speed": 0.5,
+      "brightness": 201,
+      "is_dynamic": false,
+      "friendly_name": "Living room Casa test blue"
+    },
+    "last_changed": "2026-10-30T17:24:36.476169+00:00",
+    "last_updated": "2026-10-30T17:24:36.476169+00:00"
+  },
+  {
+    "entity_id": "weather.forecast_home",
+    "state": "partlycloudy",
+    "attributes": {
+      "temperature": 60,
+      "dew_point": 24,
+      "temperature_unit": "°F",
+      "humidity": 25,
+      "cloud_coverage": 46.1,
+      "uv_index": 3.3,
+      "pressure": 29.97,
+      "pressure_unit": "inHg",
+      "wind_bearing": 103,
+      "wind_speed": 4.23,
+      "wind_speed_unit": "mph",
+      "visibility_unit": "mi",
+      "precipitation_unit": "in",
+      "attribution": "Weather forecast from met.no, delivered by the Norwegian Meteorological Institute.",
+      "friendly_name": "Forecast Home",
+      "supported_features": 3
+    },
+    "last_changed": "2026-10-30T17:24:36.467027+00:00",
+    "last_updated": "2026-10-30T17:24:36.467027+00:00"
+  },
+  {
+    "entity_id": "number.living_room_bass",
+    "state": "unavailable",
+    "attributes": {
+      "restored": true,
+      "min": -10,
+      "max": 10,
+      "step": 1,
+      "mode": "auto",
+      "friendly_name": "Living Room Bass",
+      "supported_features": 0
+    },
+    "last_changed": "2026-10-30T17:24:52.770838+00:00",
+    "last_updated": "2026-10-30T17:24:52.770838+00:00"
+  }
+]

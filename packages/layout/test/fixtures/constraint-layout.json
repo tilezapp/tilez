@@ -1,0 +1,56 @@
+{
+  "description": "Golden vectors for the constraint layout. Each case: a parent size, the children's constraints in order (with the render bounds a child reports, relative to its box, where it reports any), and the expected boxes (null: not shown). The constraints are copied from the legacy tile templates; the expected boxes were worked out by hand from the rules of the legacy Constraint.Parse, not produced by running the legacy code.",
+  "cases": [
+    {
+      "name": "NumberTileView: gauge, number and unit",
+      "parent": { "width": 300, "height": 200 },
+      "children": [
+        {
+          "constraints": { "ref": "gauge", "centerX": "parent.center.X", "w": "parent.width", "bottom": "parent.bottom", "top": "parent.top" }
+        },
+        {
+          "constraints": { "ref": "number", "centerX": "gauge.center.X", "centerY": "gauge.center.Y", "h": "gauge.height/4", "w": "min(gauge.width/1.5,gauge.height/1.5)" },
+          "renderBounds": { "left": 10, "top": 5, "width": 100, "height": 40 }
+        },
+        {
+          "constraints": { "ref": "unit", "top": "number.bottom+number.height*0.1", "h": "gauge.height/8", "centerX": "parent.center.X", "w": "gauge.width/2" }
+        }
+      ],
+      "expected": [
+        { "left": 0, "top": 0, "width": 300, "height": 200 },
+        { "left": 83.33333333333334, "top": 75, "width": 133.33333333333334, "height": 50 },
+        { "left": 75, "top": 124, "width": 150, "height": 25 }
+      ]
+    },
+    {
+      "name": "A centre wins over the opposite edge; unresolved children are not shown",
+      "parent": { "width": 100, "height": 100 },
+      "children": [
+        { "constraints": { "ref": "a", "bottom": "parent.bottom", "centerY": "parent.center.Y", "h": "20", "left": "parent.left", "right": "parent.right" } },
+        { "constraints": { "ref": "b", "left": "a.right-10", "top": "a.top" } },
+        { "constraints": { "ref": "c", "center": "a.center", "w": "a.width*0.5", "h": "a.height*0.5" } },
+        { "constraints": { "left": "missing.left", "top": "0", "w": "10", "h": "10" } }
+      ],
+      "expected": [
+        { "left": 0, "top": 40, "width": 100, "height": 20 },
+        null,
+        { "left": 25, "top": 45, "width": 50, "height": 10 },
+        null
+      ]
+    },
+    {
+      "name": "Right and width give left; a centre that is a number is not a point",
+      "parent": { "width": 200, "height": 100 },
+      "children": [
+        { "constraints": { "ref": "a", "right": "parent.right-10", "w": "50", "top": "0", "h": "20" } },
+        { "constraints": { "ref": "b", "center": "5", "w": "10", "h": "10" } },
+        { "constraints": { "ref": "c", "left": "a.left", "bottom": "parent.bottom", "h": "a.height*2", "w": "a.width" } }
+      ],
+      "expected": [
+        { "left": 140, "top": 0, "width": 50, "height": 20 },
+        null,
+        { "left": 140, "top": 60, "width": 50, "height": 40 }
+      ]
+    }
+  ]
+}

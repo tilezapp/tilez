@@ -1,0 +1,552 @@
+{
+  "fbabbfbe-9805-4c55-a3c7-a3fe6fa362a8": {
+    "id": "fbabbfbe-9805-4c55-a3c7-a3fe6fa362a8",
+    "name": "Wall remote (ZEN37)",
+    "zone": "8c47f2f1-fade-4483-a65d-d59c760826d3",
+    "class": "button",
+    "driverId": "homey:app:com.getzooz:ZEN37",
+    "capabilities": [
+      "measure_battery"
+    ],
+    "capabilitiesObj": {
+      "measure_battery": {
+        "value": 45,
+        "type": "number",
+        "units": "%",
+        "min": 0,
+        "max": 100,
+        "decimals": 2,
+        "setable": false,
+        "getable": true,
+        "title": "Battery"
+      }
+    },
+    "available": true,
+    "unavailableMessage": null,
+    "ready": true
+  },
+  "2d5451e0-7386-4f96-a81e-384e1ceee195": {
+    "id": "2d5451e0-7386-4f96-a81e-384e1ceee195",
+    "name": "ONE Indoor",
+    "zone": "8c47f2f1-fade-4483-a65d-d59c760826d3",
+    "class": "sensor",
+    "driverId": "homey:app:com.airgradient:indoor",
+    "capabilities": [
+      "measure_pm1",
+      "measure_pm25",
+      "measure_pm10",
+      "measure_co2",
+      "measure_pm03_cnt",
+      "measure_temperature",
+      "measure_humidity",
+      "measure_voc",
+      "measure_voc_idx",
+      "measure_nox",
+      "measure_nox_idx"
+    ],
+    "capabilitiesObj": {
+      "measure_pm1": {
+        "value": 0,
+        "type": "number",
+        "units": "μg/m³",
+        "decimals": 3,
+        "setable": false,
+        "getable": true,
+        "title": "PM1"
+      },
+      "measure_pm25": {
+        "value": 1.73,
+        "type": "number",
+        "units": "μg/m³",
+        "decimals": 2,
+        "setable": false,
+        "getable": true,
+        "title": "PM2.5"
+      },
+      "measure_pm10": {
+        "value": 0.33,
+        "type": "number",
+        "units": "μg/m³",
+        "decimals": 3,
+        "setable": false,
+        "getable": true,
+        "title": "PM10"
+      },
+      "measure_co2": {
+        "value": 673,
+        "type": "number",
+        "units": "ppm",
+        "decimals": 2,
+        "setable": false,
+        "getable": true,
+        "title": "CO₂"
+      },
+      "measure_pm03_cnt": {
+        "value": 111,
+        "type": "number",
+        "units": null,
+        "decimals": 0,
+        "setable": false,
+        "getable": true,
+        "title": "PM0.3 Count"
+      },
+      "measure_temperature": {
+        "value": 24.5,
+        "type": "number",
+        "units": "°C",
+        "decimals": 1,
+        "setable": false,
+        "getable": true,
+        "title": "Temperature"
+      },
+      "measure_humidity": {
+        "value": 48.66,
+        "type": "number",
+        "units": "%",
+        "decimals": 2,
+        "setable": false,
+        "getable": true,
+        "title": "Relative Humidity"
+      },
+      "measure_voc": {
+        "value": 32787.25,
+        "type": "number",
+        "units": "ticks",
+        "decimals": 2,
+        "setable": false,
+        "getable": true,
+        "title": "VOC"
+      },
+      "measure_voc_idx": {
+        "value": 124,
+        "type": "number",
+        "units": "idx",
+        "decimals": 0,
+        "setable": false,
+        "getable": true,
+        "title": "VOC Index"
+      },
+      "measure_nox": {
+        "value": 16127,
+        "type": "number",
+        "units": "ticks",
+        "decimals": 0,
+        "setable": false,
+        "getable": true,
+        "title": "NOx"
+      },
+      "measure_nox_idx": {
+        "value": 1,
+        "type": "number",
+        "units": "idx",
+        "decimals": 0,
+        "setable": false,
+        "getable": true,
+        "title": "NOx Index"
+      }
+    },
+    "available": true,
+    "unavailableMessage": null,
+    "ready": true
+  },
+  "23ee9305-c992-494e-a448-10af1084532b": {
+    "id": "23ee9305-c992-494e-a448-10af1084532b",
+    "name": "Shade Living",
+    "zone": "8c47f2f1-fade-4483-a65d-d59c760826d3",
+    "class": "light",
+    "driverId": "homey:app:nl.philips.hue:bulb",
+    "capabilities": [
+      "onoff",
+      "dim",
+      "light_hue",
+      "light_saturation",
+      "light_temperature",
+      "button.migrate_v3",
+      "light_mode"
+    ],
+    "capabilitiesObj": {
+      "onoff": {
+        "value": true,
+        "type": "boolean",
+        "setable": true,
+        "getable": true,
+        "title": "Turned on"
+      },
+      "dim": {
+        "value": 0.76,
+        "type": "number",
+        "units": "%",
+        "min": 0,
+        "max": 1,
+        "decimals": 2,
+        "setable": true,
+        "getable": true,
+        "title": "Dim level"
+      },
+      "light_hue": {
+        "value": null,
+        "type": "number",
+        "units": null,
+        "min": 0,
+        "max": 1,
+        "decimals": 2,
+        "setable": true,
+        "getable": true,
+        "title": "Hue"
+      },
+      "light_saturation": {
+        "value": null,
+        "type": "number",
+        "units": null,
+        "min": 0,
+        "max": 1,
+        "decimals": 2,
+        "setable": true,
+        "getable": true,
+        "title": "Color saturation"
+      },
+      "light_temperature": {
+        "value": 0.62,
+        "type": "number",
+        "units": null,
+        "min": 0,
+        "max": 1,
+        "decimals": 2,
+        "setable": true,
+        "getable": true,
+        "title": "Color temperature"
+      },
+      "button.migrate_v3": {
+        "value": null,
+        "type": "boolean",
+        "setable": true,
+        "getable": false,
+        "title": "Check for Bridge Migration"
+      },
+      "light_mode": {
+        "value": "temperature",
+        "type": "enum",
+        "setable": true,
+        "getable": true,
+        "title": "Light mode",
+        "values": [
+          {
+            "id": "color",
+            "title": "Color"
+          },
+          {
+            "id": "temperature",
+            "title": "Temperature"
+          }
+        ]
+      }
+    },
+    "available": false,
+    "unavailableMessage": "Searching for Hue Bridge...",
+    "ready": true
+  },
+  "8edf0f5b-b5ab-425b-a8af-753185269c87": {
+    "id": "8edf0f5b-b5ab-425b-a8af-753185269c87",
+    "name": "Playroom",
+    "zone": "8c47f2f1-fade-4483-a65d-d59c760826d3",
+    "class": "speaker",
+    "driverId": "homey:app:com.sonos:cloud",
+    "capabilities": [
+      "speaker_album",
+      "speaker_artist",
+      "speaker_duration",
+      "speaker_next",
+      "speaker_playing",
+      "speaker_position",
+      "speaker_prev",
+      "speaker_repeat",
+      "volume_set",
+      "volume_mute",
+      "speaker_shuffle",
+      "speaker_track",
+      "sonos_group",
+      "sonos_audio_clip"
+    ],
+    "capabilitiesObj": {
+      "speaker_album": {
+        "value": null,
+        "type": "string",
+        "setable": false,
+        "getable": true,
+        "title": "Album"
+      },
+      "speaker_artist": {
+        "value": null,
+        "type": "string",
+        "setable": false,
+        "getable": true,
+        "title": "Artist"
+      },
+      "speaker_duration": {
+        "value": null,
+        "type": "number",
+        "units": null,
+        "setable": false,
+        "getable": true,
+        "title": "Duration"
+      },
+      "speaker_next": {
+        "value": null,
+        "type": "boolean",
+        "setable": true,
+        "getable": false,
+        "title": "Next"
+      },
+      "speaker_playing": {
+        "value": false,
+        "type": "boolean",
+        "setable": true,
+        "getable": true,
+        "title": "Playing"
+      },
+      "speaker_position": {
+        "value": 0,
+        "type": "number",
+        "units": null,
+        "setable": false,
+        "getable": true,
+        "title": "Position"
+      },
+      "speaker_prev": {
+        "value": null,
+        "type": "boolean",
+        "setable": true,
+        "getable": false,
+        "title": "Previous"
+      },
+      "speaker_repeat": {
+        "value": "none",
+        "type": "enum",
+        "setable": true,
+        "getable": true,
+        "title": "Repeat",
+        "values": [
+          {
+            "id": "none",
+            "title": "Off"
+          },
+          {
+            "id": "track",
+            "title": "Repeat Track"
+          },
+          {
+            "id": "playlist",
+            "title": "Repeat Playlist"
+          }
+        ]
+      },
+      "volume_set": {
+        "value": 0.09,
+        "type": "number",
+        "units": "%",
+        "min": 0,
+        "max": 1,
+        "decimals": 2,
+        "setable": true,
+        "getable": true,
+        "title": "Set volume"
+      },
+      "volume_mute": {
+        "value": false,
+        "type": "boolean",
+        "setable": true,
+        "getable": true,
+        "title": "Volume muted"
+      },
+      "speaker_shuffle": {
+        "value": false,
+        "type": "boolean",
+        "setable": true,
+        "getable": true,
+        "title": "Shuffle"
+      },
+      "speaker_track": {
+        "value": null,
+        "type": "string",
+        "setable": false,
+        "getable": true,
+        "title": "Track"
+      },
+      "sonos_group": {
+        "value": "Playroom",
+        "type": "string",
+        "setable": false,
+        "getable": true,
+        "title": "Sonos Group"
+      },
+      "sonos_audio_clip": {
+        "value": null,
+        "type": "string",
+        "setable": false,
+        "getable": true,
+        "title": "Sonos Audio Clip"
+      }
+    },
+    "available": true,
+    "unavailableMessage": null,
+    "ready": true
+  },
+  "f932e076-7853-4824-a063-ac3e26338b8e": {
+    "id": "f932e076-7853-4824-a063-ac3e26338b8e",
+    "name": "Light |  Bar",
+    "zone": "8c47f2f1-fade-4483-a65d-d59c760826d3",
+    "class": "socket",
+    "driverId": "homey:app:cloud.shelly:shelly",
+    "capabilities": [
+      "onoff",
+      "measure_temperature",
+      "input_1",
+      "rssi",
+      "button.enable_ble_script",
+      "button.disable_ble_script",
+      "actionEvents",
+      "deviceGen3"
+    ],
+    "capabilitiesObj": {
+      "onoff": {
+        "value": false,
+        "type": "boolean",
+        "setable": true,
+        "getable": true,
+        "title": "Turned on"
+      },
+      "measure_temperature": {
+        "value": 58,
+        "type": "number",
+        "units": "°C",
+        "decimals": 1,
+        "setable": false,
+        "getable": true,
+        "title": "Device Temperature"
+      },
+      "input_1": {
+        "value": false,
+        "type": "boolean",
+        "setable": false,
+        "getable": true,
+        "title": "State of Input 1"
+      },
+      "rssi": {
+        "value": -61,
+        "type": "number",
+        "units": "RSSI",
+        "setable": false,
+        "getable": true,
+        "title": "Signal"
+      },
+      "button.enable_ble_script": {
+        "value": null,
+        "type": "boolean",
+        "setable": true,
+        "getable": false,
+        "title": "Start BLE Proxy"
+      },
+      "button.disable_ble_script": {
+        "value": null,
+        "type": "boolean",
+        "setable": true,
+        "getable": false,
+        "title": "Stop BLE Proxy"
+      },
+      "actionEvents": {
+        "value": null,
+        "type": "string",
+        "setable": false,
+        "getable": false,
+        "title": "Action Events"
+      },
+      "deviceGen3": {
+        "value": null,
+        "type": "string",
+        "setable": false,
+        "getable": false,
+        "title": "Device Generation 3"
+      }
+    },
+    "available": false,
+    "unavailableMessage": "This device is currently unavailable.",
+    "ready": true
+  },
+  "81a43191-c1e0-4121-a119-8c7c4dde5828": {
+    "id": "81a43191-c1e0-4121-a119-8c7c4dde5828",
+    "name": "Anna",
+    "zone": "8c47f2f1-fade-4483-a65d-d59c760826d3",
+    "class": "thermostat",
+    "driverId": "homey:app:com.plugwise.adam:anna",
+    "capabilities": [
+      "target_temperature",
+      "measure_temperature",
+      "measure_luminance",
+      "location_preset"
+    ],
+    "capabilitiesObj": {
+      "target_temperature": {
+        "value": 22,
+        "type": "number",
+        "units": "°C",
+        "min": 0,
+        "max": 30,
+        "step": 0.5,
+        "decimals": 1,
+        "setable": true,
+        "getable": true,
+        "title": "Target temperature"
+      },
+      "measure_temperature": {
+        "value": 23,
+        "type": "number",
+        "units": "°C",
+        "decimals": 1,
+        "setable": false,
+        "getable": true,
+        "title": "Temperature"
+      },
+      "measure_luminance": {
+        "value": 29.5,
+        "type": "number",
+        "units": "lx",
+        "decimals": 2,
+        "setable": false,
+        "getable": true,
+        "title": "Luminance"
+      },
+      "location_preset": {
+        "value": "home",
+        "type": "enum",
+        "setable": true,
+        "getable": true,
+        "title": "Scene",
+        "values": [
+          {
+            "id": "home",
+            "title": "Home"
+          },
+          {
+            "id": "away",
+            "title": "Away"
+          },
+          {
+            "id": "asleep",
+            "title": "Night"
+          },
+          {
+            "id": "vacation",
+            "title": "Vacation"
+          },
+          {
+            "id": "no_frost",
+            "title": "Frost protection"
+          }
+        ]
+      }
+    },
+    "available": true,
+    "unavailableMessage": null,
+    "ready": true
+  }
+}

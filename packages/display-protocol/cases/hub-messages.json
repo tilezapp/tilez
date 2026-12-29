@@ -1,0 +1,75 @@
+[
+  {
+    "name": "welcome, with the display's name on the hub",
+    "text": "{\"type\":\"welcome\",\"protocol\":1,\"name\":\"Kitchen display\"}",
+    "ok": true,
+    "message": { "type": "welcome", "protocol": 1, "name": "Kitchen display" }
+  },
+  {
+    "name": "joining by PIN: the display asks for it",
+    "text": "{\"type\":\"joining\",\"mode\":\"pin\"}",
+    "ok": true,
+    "message": { "type": "joining", "mode": "pin" }
+  },
+  {
+    "name": "joining by code: the display shows it",
+    "text": "{\"type\":\"joining\",\"mode\":\"code\",\"code\":\"K7QF-2M9X\"}",
+    "ok": true,
+    "message": { "type": "joining", "mode": "code", "code": "K7QF-2M9X" }
+  },
+  {
+    "name": "joining by code, without the code",
+    "text": "{\"type\":\"joining\",\"mode\":\"code\"}",
+    "ok": false
+  },
+  {
+    "name": "joined: the token the display keeps",
+    "text": "{\"type\":\"joined\",\"token\":\"t0k3n\"}",
+    "ok": true,
+    "message": { "type": "joined", "token": "t0k3n" }
+  },
+  {
+    "name": "refused: removed on the admin page",
+    "text": "{\"type\":\"refused\",\"reason\":\"removed\"}",
+    "ok": true,
+    "message": { "type": "refused", "reason": "removed" }
+  },
+  {
+    "name": "refused, for a reason not known",
+    "text": "{\"type\":\"refused\",\"reason\":\"tired\"}",
+    "ok": false
+  },
+  {
+    "name": "the tiles' places, one that does something when tapped",
+    "text": "{\"type\":\"tiles\",\"tiles\":[{\"x\":9,\"y\":9,\"width\":348,\"height\":300,\"tappable\":true},{\"x\":366,\"y\":9,\"width\":345,\"height\":300,\"tappable\":false}]}",
+    "ok": true,
+    "message": { "type": "tiles", "tiles": [{ "x": 9, "y": 9, "width": 348, "height": 300, "tappable": true }, { "x": 366, "y": 9, "width": 345, "height": 300, "tappable": false }] }
+  },
+  {
+    "name": "a tile without tappable",
+    "text": "{\"type\":\"tiles\",\"tiles\":[{\"x\":9,\"y\":9,\"width\":348,\"height\":300}]}",
+    "ok": false
+  },
+  {
+    "name": "the backlight off",
+    "text": "{\"type\":\"backlight\",\"level\":0}",
+    "ok": true,
+    "message": { "type": "backlight", "level": 0 }
+  },
+  {
+    "name": "the backlight above 100",
+    "text": "{\"type\":\"backlight\",\"level\":101}",
+    "ok": false
+  },
+  {
+    "name": "an update is there",
+    "text": "{\"type\":\"update\",\"version\":\"1.0.7.1051\",\"url\":\"/display/firmware/4b.bin\"}",
+    "ok": true,
+    "message": { "type": "update", "version": "1.0.7.1051", "url": "/display/firmware/4b.bin" }
+  },
+  {
+    "name": "an unknown type: dropped",
+    "text": "{\"type\":\"weather\"}",
+    "ok": false
+  }
+]

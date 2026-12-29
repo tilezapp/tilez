@@ -1,0 +1,6 @@
+{
+  "note": "A test pattern, sent as a camera does after PLAY; made by scripts/make-video-fixtures.mjs.",
+  "sdp": "v=0\r\no=- 0 0 IN IP4 0.0.0.0\r\ns=fixture\r\nc=IN IP4 192.168.1.5\r\nt=0 0\r\na=recvonly\r\na=control:*\r\na=range:npt=now-\r\nm=audio 0 RTP/AVP 96\r\na=recvonly\r\na=rtpmap:96 mpeg4-generic/48000/1\r\na=control:trackID=0\r\na=fmtp:96 streamtype=5; profile-level-id=15; mode=AAC-hbr; config=1188; SizeLength=13; IndexLength=3; IndexDeltaLength=3;\r\nm=audio 0 RTP/AVP 96\r\na=recvonly\r\na=rtpmap:96 opus/48000/2\r\na=control:trackID=1\r\nm=video 0 RTP/AVP 97\r\na=recvonly\r\na=control:trackID=2\r\na=rtpmap:97 H265/90000\r\na=fmtp:97 sprop-vps=QAEMAf//AWAAAAMAkAAAAwAAAwCWugJA; sprop-sps=QgEBAWAAAAMAkAAAAwAAAwCWoAKAgC0WW6kkyvAWgIAAAAMAgAAADIQ=; sprop-pps=RAHBcrRiQA==\r\n",
+  "rtpChannel": 0,
+  "payloadType": 97
+}

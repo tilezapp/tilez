@@ -1,0 +1,10 @@
+{
+    "name": "Classic",
+    "order": 10,
+    "description": "Dark gray tiles on black, the titles in capitals.",
+    "grid": {
+        "margin": 8,
+        "spacing": 10
+    }
+
+}

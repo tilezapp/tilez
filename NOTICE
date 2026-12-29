@@ -1,0 +1,16 @@
+Tilez
+Copyright 2026 ARVADA BV
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+The name Tilez and its logo, with the files that hold it, are not under that
+license: see BRANDING.md.
+
+This product includes work of others:
+
+- The Uconnect driver (packages/drivers/src/uconnect.ts) follows py-uconnect
+  (https://github.com/hass-uconnect/py-uconnect), licensed under the Apache
+  License, Version 2.0. Its table of brands is copied from there, and changed:
+  rewritten in TypeScript, without its filter for the list of vehicles.
+- The ESPHome driver, the font and the icons use work under other licenses.
+  THIRD_PARTY.md has their notices, and lists every package that Tilez uses.

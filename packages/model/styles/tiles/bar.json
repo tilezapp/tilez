@@ -1,0 +1,16 @@
+{
+    "name": "Bar",
+    "order": 165,
+    "types": [
+        "value"
+    ],
+    "style": {
+        "gaugeStyle": "cells"
+    },
+    "options": {
+        "gauge": {
+            "max": 100,
+            "colors": "green-red"
+        }
+    }
+}

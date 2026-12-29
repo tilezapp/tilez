@@ -1,0 +1,53 @@
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  background: #000;
+}
+
+/* An app, not a page: the page does not bounce past its ends (iOS's rubber band, Android's glow),
+   nor does a pull reload a browser's page. The iOS shell stops the page's own bounce as well
+   (WebContainerView). The app's outer scrolling panes say the same for themselves; not every
+   element, which would stop a drag that starts on a tile from scrolling the dashboard. */
+html,
+body {
+  overscroll-behavior: none;
+}
+
+/* The page draws under the status bar and the Dynamic Island (viewport-fit=cover); its content
+   stays out of them. Elsewhere the insets are 0. In the Electron shell on Windows it stays below
+   the title bar's strip (index.html, #title-bar), which is not there elsewhere. What stays clear at
+   the top is one variable, for the page and for what lies over the whole window (the settings, a
+   drawer, a banner: issue #28); the shell sets it to the safe area alone in full screen, where the
+   strip is gone (apps/electron/src/main.ts). */
+:root {
+  --casa-top-inset: max(env(safe-area-inset-top), env(titlebar-area-height, 0px));
+}
+
+#root {
+  box-sizing: border-box;
+  padding: var(--casa-top-inset) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+
+/* The legacy app draws all tile text with Titillium Web (legacy/Skia/SkiaFlexLabel.cs). */
+@font-face {
+  font-family: 'Titillium Web';
+  src: url('./assets/fonts/TitilliumWeb-Regular.ttf') format('truetype');
+  font-weight: 400;
+}
+
+/* A display's page (displays.md DY-22, main.tsx) moves nothing: each change goes to its screen as a picture. */
+html[data-display] *,
+html[data-display] *::before,
+html[data-display] *::after {
+  transition: none !important;
+  animation: none !important;
+}
+
+/* A table's bold first row (table-tile.md TT-2), so that no host fakes a bold. */
+@font-face {
+  font-family: 'Titillium Web';
+  src: url('./assets/fonts/TitilliumWeb-Bold.ttf') format('truetype');
+  font-weight: 700;
+}

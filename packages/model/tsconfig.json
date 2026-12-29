@@ -1,0 +1,8 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    // node: a test writes and reads the generated JSON Schema. The model code itself uses no Node or DOM API.
+    "types": ["node"]
+  },
+  "include": ["src", "test"]
+}

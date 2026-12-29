@@ -1,0 +1,4 @@
+{
+  "imageLevel": 1,
+  "about": "What a Tilez Hub release needs of the image (docs/specs/hub-updates.md HU-4): raise it when a release needs a newer Node, or another launcher (src/launcher.ts). Read by the build (rolldown.config.mjs) and by scripts/hub-manifest.mjs."
+}

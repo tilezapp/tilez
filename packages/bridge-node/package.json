@@ -1,0 +1,21 @@
+{
+  "name": "@tilez/bridge-node",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./conformance": "./src/conformance_server.ts"
+  },
+  "dependencies": {
+    "@tilez/bridge": "workspace:*",
+    "dns-packet": "5.6.1",
+    "undici": "8.11.2"
+  },
+  "devDependencies": {
+    "@types/dns-packet": "5.6.5",
+    "@types/node": "^24.0.0",
+    "@types/ws": "8.18.1",
+    "ws": "8.18.3"
+  }
+}

@@ -1,0 +1,44 @@
+[
+  {
+    "name": "one black pixel: a run from the start color",
+    "width": 1,
+    "height": 1,
+    "rgb": "000000",
+    "qoi": "716f696600000001000000010300c00000000000000001"
+  },
+  {
+    "name": "one color, then small steps: OP_RGB, OP_DIFF",
+    "width": 3,
+    "height": 1,
+    "rgb": "6496c86596c76495c8",
+    "qoi": "716f696600000003000000010300fe6496c879570000000000000001"
+  },
+  {
+    "name": "a larger step on green: OP_LUMA",
+    "width": 2,
+    "height": 1,
+    "rgb": "3232323c463a",
+    "qoi": "716f696600000002000000010300fe323232fe3c463a0000000000000001"
+  },
+  {
+    "name": "a color seen before: OP_INDEX",
+    "width": 3,
+    "height": 1,
+    "rgb": "0ac81efa055a0ac81e",
+    "qoi": "716f696600000003000000010300fe0ac81efefa055a0d0000000000000001"
+  },
+  {
+    "name": "a long run: OP_RUN of 62 and the rest",
+    "width": 70,
+    "height": 1,
+    "rgb": "1a21311a21311a21311a21311a21311a21311a21311a21311a21311a21311a21311a21311a21311a21311a21311a21311a21311a21311a21311a21311a21311a21311a21311a21311a21311a21311a21311a21311a21311a21311a21311a21311a21311a21311a21311a21311a21311a21311a21311a21311a21311a21311a21311a21311a21311a21311a21311a21311a21311a21311a21311a21311a21311a21311a21311a21311a21311a21311a21311a21311a21311a21311a21311a21311a21311a21311a21311a21311a21311a2131",
+    "qoi": "716f696600000046000000010300fe1a2131fdc60000000000000001"
+  },
+  {
+    "name": "a page background with a light line: 8 x 2",
+    "width": 8,
+    "height": 2,
+    "rgb": "09131d09131d09131d09131d09131d09131d09131d09131dffffff09131d09131dffffff09131d09131dffffff09131d",
+    "qoi": "716f696600000008000000020300fe09131dc6feffffff3ac0263ac0263a0000000000000001"
+  }
+]

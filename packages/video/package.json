@@ -1,0 +1,16 @@
+{
+  "name": "@tilez/video",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@tilez/bridge": "workspace:*",
+    "@tilez/util": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.2"
+  }
+}

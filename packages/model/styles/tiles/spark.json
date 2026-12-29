@@ -1,0 +1,14 @@
+{
+    "name": "Spark",
+    "order": 170,
+    "types": [
+        "value"
+    ],
+    "options": {
+        "sparkline": {
+            "lineWidth": 2,
+            "fill": true,
+            "height": 40
+        }
+    }
+}

@@ -1,0 +1,91 @@
+<!doctype html>
+<!-- Always dark, like the legacy app: Chakra UI follows the `dark` class (src/ui/chakra.tsx). -->
+<html lang="en" class="dark" style="color-scheme: dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no"
+    />
+    <!-- The page reaches the network only through the bridge (CLAUDE.md, "Targets"); 'self' is
+         the app's own files (and the Vite dev server's HMR socket). Drivers have a stricter
+         policy of their own, under /sandbox/. -->
+    <meta http-equiv="Content-Security-Policy" content="connect-src 'self'" />
+    <title>Tilez</title>
+    <link rel="icon" href="/app-icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/app-icon-180.png" />
+    <!-- The splash screen: the app icon and "Tilez" until the dashboard is there
+         (src/ui/splash.ts). Here, not in the CSS bundle, so that it shows from the first frame.
+         176px, 40px and 46px are the sizes of iOS's launch image (SPLASH in scripts/make-app-icons.mjs),
+         so that the picture does not jump; smaller only on screens too small for it. -->
+    <style>
+      #splash {
+        position: fixed;
+        inset: 0;
+        z-index: 10000;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        background: #000;
+        transition: opacity 0.25s;
+      }
+      #splash img {
+        width: min(176px, 48vmin);
+        height: min(176px, 48vmin);
+        border-radius: calc(min(176px, 48vmin) * 40 / 176);
+      }
+      #splash div {
+        padding-left: 0.3em;
+        color: #f4f4f5;
+        font: min(46px, 12.5vmin) 'Titillium Web', sans-serif;
+        letter-spacing: 0.3em;
+        /* Its own height, so that the tiles keep their place whether the font is there yet or not:
+           Titillium Web's normal line height, with which iOS's launch image was drawn. */
+        line-height: 1.52;
+        height: 1.52em;
+      }
+      /* The title bar's strip in the Electron shell on Windows and Linux, which draws none of its own
+         but the window's buttons over the top right (apps/electron/src/main.ts): a drag moves the
+         window. Its size is the window-controls overlay's; elsewhere, and in full screen, there is
+         none, and the strip has no height. */
+      #title-bar {
+        position: fixed;
+        top: env(titlebar-area-y, 0);
+        left: env(titlebar-area-x, 0);
+        width: env(titlebar-area-width, 0);
+        height: env(titlebar-area-height, 0);
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        box-sizing: border-box;
+        padding-left: 12px;
+        background: #000;
+        color: #9a9a9a;
+        font: 12px system-ui, sans-serif;
+        app-region: drag;
+        user-select: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="splash" aria-hidden="true"><img src="/app-icon.svg" alt="" /><div>Tilez</div></div>
+    <script>
+      // No splash in a browser (the owner, 2026-11-04): only the apps, whose shells say so before
+      // any script runs (window.casaHost), show it while they start.
+      if (!window.casaHost) document.getElementById('splash').remove();
+    </script>
+    <script>
+      // Tells the iOS shell when the splash is on screen with its font, so that it takes its own
+      // picture of it away without a black frame between (CasaApp.swift). Other hosts: nothing.
+      addEventListener('load', () => {
+        const painted = () => window.webkit?.messageHandlers?.casaSplash?.postMessage('painted');
+        const afterPaint = () => requestAnimationFrame(() => requestAnimationFrame(painted));
+        document.fonts.load("46px 'Titillium Web'", 'Tilez').then(afterPaint, afterPaint);
+      });
+    </script>
+    <div id="title-bar" aria-hidden="true">Tilez</div>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

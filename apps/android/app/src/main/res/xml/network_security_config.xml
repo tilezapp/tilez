@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  LAN devices (hubs, cameras) are plain HTTP and addressed by user-typed IPs, so cleartext
+  cannot be limited to a fixed domain list. Revisit when the bridge enforces host permissions
+  (proposal §6.11).
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true" />
+</network-security-config>

@@ -1,0 +1,25 @@
+{
+  "id": "json-http",
+  "name": "JSON over HTTP",
+  "version": "1.1.0",
+  "description": "Polls a URL that answers JSON; a data source picks a field with \"attribute\".",
+  "entry": "driver.js",
+  "permissions": {
+    "configHosts": ["url"]
+  },
+  "configSchema": {
+    "type": "object",
+    "properties": {
+      "url": { "type": "string", "pattern": "^https?://", "description": "the URL to poll" },
+      "token": { "type": "string", "secret": true, "description": "sent as a bearer token, if set" },
+      "refreshInterval": { "type": "number", "exclusiveMinimum": 0, "description": "seconds between refreshes" }
+    },
+    "required": ["url"]
+  },
+  "sourceSchema": {
+    "type": "object",
+    "properties": {
+      "attribute": { "type": "string", "title": "Field", "description": "which field of the answer; all of it when left out", "x-choices": true }
+    }
+  }
+}

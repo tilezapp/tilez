@@ -1,0 +1,34 @@
+# tilez-hub on a Raspberry Pi or another Docker host:
+#   docker compose -f apps/tilez-hub/compose.yaml up -d --build
+#   docker compose -f apps/tilez-hub/compose.yaml logs casa      (the addresses it is reached at)
+#   docker compose -f apps/tilez-hub/compose.yaml exec casa node cli.cjs pair
+# Moving from apps/casa-node (the name Tilez, 2026-11-04): README.md, "Moving from apps/casa-node", first.
+# Then the server's address in a browser; pairing is open until its admin page sets a PIN or codes.
+#
+# Settings for this machine go in apps/tilez-hub/casa.env (not in git, so a pull never touches it):
+#   cp apps/tilez-hub/casa.env.example apps/tilez-hub/casa.env
+# and up -d again after a change. Every setting: apps/tilez-hub/README.md.
+services:
+  casa:
+    build:
+      context: ../..
+      dockerfile: apps/tilez-hub/Dockerfile
+    image: tilez-hub
+    # The machine's own network: the bridge reaches the LAN as the machine does, and a reverse proxy
+    # (on this machine or another) reaches the server at the machine's address.
+    network_mode: host
+    restart: unless-stopped
+    volumes:
+      - casa-data:/data
+    # Optional: without the file the server uses its defaults.
+    env_file:
+      - path: casa.env
+        required: false
+
+volumes:
+  casa-data:
+    # The server's own (since 2026-11-04), named after casa-node, as tilez-hub was called until the app
+    # was named Tilez the same day: the name stays, so that the data does. Until then this was
+    # server_casa-data, which compose made when this file was apps/server/compose.yaml, and warned
+    # about as another project's: README.md, "Moving the data to tilez-hub's own volume", copies it over once.
+    name: casa-node_casa-data

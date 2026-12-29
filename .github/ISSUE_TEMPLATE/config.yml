@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: A security problem
+    url: https://github.com/tilezapp/tilez/security/advisories/new
+    about: Never in an issue, please. This way only the maintainer sees it.
+  - name: How Tilez works
+    url: https://tilezapp.com
+    about: The guide, and everything a dashboard can hold.

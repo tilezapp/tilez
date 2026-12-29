@@ -1,0 +1,308 @@
+{
+  "apiReady": true,
+  "aux": [],
+  "battery": null,
+  "batteryDischargeControl": false,
+  "batteryGridChargeActive": false,
+  "batteryGridDischarge": false,
+  "batteryMode": "unknown",
+  "bufferSoc": 0,
+  "bufferStartSoc": 0,
+  "circuits": {
+    "main": {
+      "title": "main circuit",
+      "power": -177,
+      "maxPower": 10000
+    }
+  },
+  "currency": "EUR",
+  "experimental": false,
+  "ext": [],
+  "forecast": {
+    "feedin": [
+      [
+        1792663200,
+        1792664100,
+        0.08402083900000001
+      ],
+      [
+        1792664100,
+        1792665000,
+        0.08402083900000001
+      ],
+      [
+        1792665000,
+        1792665900,
+        0.08402083900000001
+      ],
+      [
+        1792665900,
+        1792666800,
+        0.08402083900000001
+      ]
+    ],
+    "grid": [
+      [
+        1792663200,
+        1792664100,
+        0.25461976934
+      ],
+      [
+        1792664100,
+        1792665000,
+        0.25461976934
+      ],
+      [
+        1792665000,
+        1792665900,
+        0.25461976934
+      ],
+      [
+        1792665900,
+        1792666800,
+        0.25461976934
+      ]
+    ],
+    "planner": [
+      [
+        1792663200,
+        1792664100,
+        0.25461976934
+      ],
+      [
+        1792664100,
+        1792665000,
+        0.25461976934
+      ],
+      [
+        1792665000,
+        1792665900,
+        0.25461976934
+      ],
+      [
+        1792665900,
+        1792666800,
+        0.25461976934
+      ]
+    ]
+  },
+  "greenShareHome": 1,
+  "greenShareLoadpoints": 1,
+  "grid": {
+    "name": "db:3",
+    "power": -177,
+    "energy": 1234.5,
+    "powers": [
+      277,
+      76,
+      -530
+    ],
+    "currents": [
+      1.45,
+      0.87,
+      -2.41
+    ]
+  },
+  "gridConfigured": true,
+  "gridExportLimit": 0,
+  "historyUpdated": "2026-10-22T12:00:00+02:00",
+  "homePower": 326,
+  "interval": 30,
+  "loadpoints": [
+    {
+      "batteryBoost": false,
+      "batteryBoostLimit": 100,
+      "chargeCurrents": [
+        0,
+        0,
+        0
+      ],
+      "chargeDuration": 0,
+      "chargePower": 0,
+      "chargeTotalImport": 800.5,
+      "chargeVoltages": [
+        264,
+        221,
+        219
+      ],
+      "chargedEnergy": 0,
+      "chargerFeatureAutodetectDisabled": false,
+      "chargerFeatureAverage": false,
+      "chargerFeatureCacheable": false,
+      "chargerFeatureClimaterDisabled": false,
+      "chargerFeatureCoarseCurrent": false,
+      "chargerFeatureContinuous": false,
+      "chargerFeatureHeating": false,
+      "chargerFeatureIntegratedDevice": false,
+      "chargerFeatureOffline": false,
+      "chargerFeatureRetryable": false,
+      "chargerFeatureStreaming": false,
+      "chargerFeatureSwitchDevice": false,
+      "chargerFeatureWakeUpDisabled": false,
+      "chargerFeatureWelcomeCharge": false,
+      "chargerIcon": null,
+      "chargerPhases1p3p": false,
+      "chargerSinglePhase": false,
+      "chargerStatusReason": "unknown",
+      "charging": false,
+      "connected": false,
+      "connectedDuration": 47490,
+      "disableDelay": 180,
+      "disableThreshold": 0,
+      "effectiveLimitSoc": 100,
+      "effectiveMaxCurrent": 16,
+      "effectiveMinCurrent": 6,
+      "effectiveMinSoc": 0,
+      "effectivePlanId": 0,
+      "effectivePlanSoc": 0,
+      "effectivePlanStrategy": {
+        "continuous": false,
+        "precondition": 0
+      },
+      "effectivePlanTime": null,
+      "effectivePriority": 0,
+      "enableDelay": 60,
+      "enableThreshold": 0,
+      "enabled": false,
+      "last24hEnergy": 0,
+      "last7dEnergy": 0,
+      "limitEnergy": 0,
+      "limitSoc": 0,
+      "maxCurrent": 16,
+      "minCurrent": 6,
+      "minSoc": 0,
+      "minSocNotReached": false,
+      "mode": "pv",
+      "name": "db:34",
+      "offeredCurrent": 0,
+      "phaseAction": "inactive",
+      "phaseRemaining": 0,
+      "phasesActive": 3,
+      "phasesConfigured": 3,
+      "plan": null,
+      "planActive": false,
+      "planEnergy": 0,
+      "planOverrun": 0,
+      "planProjectedEnd": null,
+      "planProjectedStart": null,
+      "planStrategy": {
+        "continuous": false,
+        "precondition": 0
+      },
+      "planTime": null,
+      "priority": 0,
+      "pvAction": "inactive",
+      "pvRemaining": 0,
+      "sessionCo2PerKWh": null,
+      "sessionEnergy": 0,
+      "sessionPrice": null,
+      "sessionPricePerKWh": null,
+      "sessionSolarPercentage": 0,
+      "smartCostActive": false,
+      "smartCostLimit": 0.2,
+      "smartCostNextStart": null,
+      "smartFeedInPriorityActive": false,
+      "smartFeedInPriorityLimit": 0.12,
+      "smartFeedInPriorityNextStart": "2026-10-22T15:00:00+02:00",
+      "suggestion": null,
+      "title": "Wallbox",
+      "todayEnergy": 0,
+      "ui": {
+        "minTemp": 0,
+        "maxTemp": 100
+      },
+      "vehicleClimaterActive": null,
+      "vehicleDetectionActive": false,
+      "vehicleLimitSoc": 0,
+      "vehicleName": "",
+      "vehicleOdometer": 0,
+      "vehicleRange": 0,
+      "vehicleSoc": 0,
+      "vehicleTitle": "",
+      "vehicleWelcomeActive": false
+    }
+  ],
+  "mcp": false,
+  "optimizer": false,
+  "optimizerChargingStrategy": "charge_before_export",
+  "prioritySoc": 0,
+  "pv": [
+    {
+      "name": "db:23",
+      "title": "Roof",
+      "power": 503,
+      "energy": 650.5
+    }
+  ],
+  "pvEnergy": 650.5,
+  "pvPower": 503,
+  "residualPower": 0,
+  "setupRequired": false,
+  "siteTitle": "",
+  "smartCostAvailable": true,
+  "smartCostType": "priceforecast",
+  "smartFeedInPriorityAvailable": true,
+  "solarAdjusted": false,
+  "startupCompleted": true,
+  "statistics": {
+    "30d": {
+      "avgCo2": 0,
+      "avgPrice": 0.25,
+      "chargedKWh": 100.5,
+      "solarPercentage": 20
+    },
+    "365d": {
+      "avgCo2": 0,
+      "avgPrice": 0.22,
+      "chargedKWh": 600.25,
+      "solarPercentage": 15
+    },
+    "thisYear": {
+      "avgCo2": 0,
+      "avgPrice": 0.22,
+      "chargedKWh": 600.25,
+      "solarPercentage": 15
+    },
+    "total": {
+      "avgCo2": 0,
+      "avgPrice": 0.22,
+      "chargedKWh": 600.25,
+      "solarPercentage": 15
+    }
+  },
+  "system": "linux/amd64",
+  "tariffFeedIn": 0.084,
+  "tariffGrid": 0.255,
+  "tariffPriceHome": 0.08402083900000001,
+  "tariffPriceLoadpoints": 0.08402083900000001,
+  "tariffs": {},
+  "telemetry": false,
+  "timezone": "CEST +02:00",
+  "vehicles": {
+    "db:27": {
+      "title": "City car",
+      "icon": "car",
+      "capacity": 60,
+      "features": [
+        "Offline"
+      ],
+      "repeatingPlans": null,
+      "planStrategy": {
+        "continuous": false,
+        "precondition": 0
+      }
+    },
+    "db:35": {
+      "title": "Family car",
+      "icon": "car",
+      "capacity": 40,
+      "minSoc": 50,
+      "repeatingPlans": null,
+      "planStrategy": {
+        "continuous": false,
+        "precondition": 0
+      }
+    }
+  },
+  "version": "0.315.0"
+}

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The app icon's background: the white between the logo's quadrants (scripts/make-app-icons.mjs). -->
+    <color name="app_icon_background">#FFFFFF</color>
+</resources>

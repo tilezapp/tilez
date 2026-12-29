@@ -1,0 +1,13 @@
+{
+    "name": "Unit below",
+    "order": 110,
+    "types": [
+        "value"
+    ],
+    "style": {},
+    "options": {
+        "unitPosition": "below",
+        "gauge": null,
+        "sparkline": null
+    }
+}

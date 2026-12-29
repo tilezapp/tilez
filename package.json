@@ -1,0 +1,29 @@
+{
+  "name": "casa",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "packageManager": "pnpm@10.28.1",
+  "engines": {
+    "node": ">=26"
+  },
+  "scripts": {
+    "typecheck": "pnpm -r exec tsc --noEmit",
+    "test": "vitest run",
+    "build:web": "pnpm --filter @tilez/app build",
+    "build:electron": "pnpm --filter @tilez/electron build",
+    "package:windows": "pnpm build:web && pnpm build:electron && node scripts/package-electron.mjs --copy-to C:/Tools/Tilez",
+    "package:installer": "pnpm build:web && pnpm build:electron && node scripts/build-installer.mjs",
+    "sync:web": "node scripts/sync-web.mjs",
+    "apk": "node scripts/build-apk.mjs",
+    "icons": "node scripts/make-app-icons.mjs",
+    "dev:web": "pnpm --filter @tilez/app dev",
+    "dev:electron": "pnpm --filter @tilez/electron dev",
+    "start:electron": "pnpm build:web && pnpm --filter @tilez/electron start"
+  },
+  "devDependencies": {
+    "@vitest/coverage-v8": "5.0.4",
+    "typescript": "7.0.2",
+    "vitest": "5.0.4"
+  }
+}
