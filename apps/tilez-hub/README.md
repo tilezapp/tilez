@@ -12,15 +12,15 @@ From outside the home, or for HTTPS, it sits behind a **reverse proxy** that pro
 
 ## Install
 
-The install steps for anyone are in [package-readme.md](package-readme.md), the README of the public repository [activa/tilez-hub](https://github.com/activa/tilez-hub), which the package page shows: change both together.
+The website has these steps too, with more explanation: [Tilez Hub at home](https://tilezapp.com/servers/tilez-hub/).
 
-The hub is published as an image, `ghcr.io/activa/tilez-hub`, for 64-bit ARM (a Raspberry Pi 4 or 5 with a 64-bit system) and x86-64. Docker or Podman is all a machine needs; it is meant for Linux (a Raspberry Pi, a NAS, a home server).
+The hub is published as an image, `ghcr.io/tilezapp/tilez-hub`, for 64-bit ARM (a Raspberry Pi 4 or 5 with a 64-bit system) and x86-64. Docker or Podman is all a machine needs; it is meant for Linux (a Raspberry Pi, a NAS, a home server).
 
 **With Docker:**
 
 ```sh
 docker run -d --name tilez-hub --network host --restart unless-stopped \
-  -v tilez-hub-data:/data ghcr.io/activa/tilez-hub:latest
+  -v tilez-hub-data:/data ghcr.io/tilezapp/tilez-hub:latest
 docker logs tilez-hub
 ```
 
@@ -32,12 +32,12 @@ The log shows the addresses a browser on the home network opens (`http://192.168
 - **Its data** (paired devices, dashboards) is in the volume `tilez-hub-data`. Keep it when updating.
 - **Settings** go in `-e NAME=value` options, or in a file of `NAME=value` lines given with `--env-file <file>`: the table under [Settings](#settings). For example `-e CASA_PORT=8090` when another program uses port 8080.
 - **The command line:** `docker exec -it tilez-hub node cli.cjs <command>` ([Command line](#command-line)), such as `pair` for a pairing code.
-- **The version:** `latest` is the newest. A version can be pinned instead: `ghcr.io/activa/tilez-hub:1.0.1` (the newest of 1.0.1) or a full one (`1.0.1.11071`).
+- **The version:** `latest` is the newest. A version can be pinned instead: `ghcr.io/tilezapp/tilez-hub:1.0.1` (the newest of 1.0.1) or a full one (`1.0.1.11071`).
 
 **To update:** on the hub's admin page, under **Settings**. The hub finds an update on Tilez Cloud by itself, says what changed, and installs it when you choose **Update**. A new image is needed only now and then, when the admin page says so:
 
 ```sh
-docker pull ghcr.io/activa/tilez-hub:latest
+docker pull ghcr.io/tilezapp/tilez-hub:latest
 docker rm -f tilez-hub
 docker run -d --name tilez-hub ...      # the same command as above, with your settings
 ```
@@ -47,7 +47,7 @@ docker run -d --name tilez-hub ...      # the same command as above, with your s
 ```yaml
 services:
   tilez-hub:
-    image: ghcr.io/activa/tilez-hub:latest
+    image: ghcr.io/tilezapp/tilez-hub:latest
     network_mode: host
     restart: unless-stopped
     volumes:

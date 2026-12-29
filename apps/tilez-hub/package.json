@@ -1,6 +1,6 @@
 {
   "name": "@tilez/tilez-hub",
-  "version": "1.0.6.12293",
+  "version": "1.0.6.12294",
   "private": true,
   "description": "tilez-hub, the Tilez Hub on a home device: pairing or local users, the app bundle for browsers, the bridge module that lets a browser dashboard reach the LAN, the dashboards it keeps, the mDNS announcement.",
   "type": "module",

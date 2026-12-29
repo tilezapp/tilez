@@ -5,7 +5,7 @@
 #   docker buildx build -f apps/tilez-hub/Dockerfile --platform linux/arm64,linux/amd64 -t tilez-hub .
 # The build stage runs on the building machine's own platform: what it makes is JavaScript only
 # (the app bundle and the service in one file), the same for every architecture.
-# Published as ghcr.io/activa/tilez-hub by .github/workflows/publish-hub.yml, when asked; installing
+# Published as ghcr.io/tilezapp/tilez-hub by ARVADA BV (.github/workflows/publish-hub.yml, private); installing
 # it: apps/tilez-hub/README.md, "Install".
 
 FROM --platform=$BUILDPLATFORM node:26-bookworm-slim AS build
@@ -41,11 +41,10 @@ RUN case "$TARGETARCH" in amd64) platform=debian12-x64 ;; arm64) platform=debian
  && mv "$(dirname "$browser")" /chromium && ln -s "$(basename "$browser")" /chromium/browser
 
 FROM node:26-bookworm-slim
-# The source is the public repository activa/tilez-hub, which holds only package-readme.md as its README:
-# the package page shows the linked repository's README (the owner, 2026-11-07).
+# The source is the public repository: the package page links to it and shows its README.
 LABEL org.opencontainers.image.title="Tilez Hub" \
       org.opencontainers.image.description="Tilez Hub: shows Tilez dashboards in a browser, and is its bridge to the home network." \
-      org.opencontainers.image.source="https://github.com/activa/tilez-hub"
+      org.opencontainers.image.source="https://github.com/tilezapp/tilez"
 WORKDIR /app
 # What Chromium needs of the system, and fonts: the tiles' own come with the app (Titillium Web);
 # DejaVu for the rest of a page, and Noto's for emoji.
